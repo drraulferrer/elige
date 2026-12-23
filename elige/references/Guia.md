@@ -77,7 +77,7 @@ La tabla expresa criterios de trabajo, sin garantías estadísticas. Un modelo m
 
 ## 5. Mantenimiento con «actualizar»
 
-Al recibir el comando, el asistente ejecutará este procedimiento. El script avisa al alcanzar 30 días desde la revisión. El aviso no programa procesos en segundo plano.
+Al recibir el comando, el asistente ejecutará este procedimiento. El script avisa al alcanzar 7 días desde la revisión. El aviso no programa procesos en segundo plano.
 
 1. Consultar los [modelos de OpenAI](https://developers.openai.com/api/docs/models), los [modelos de Anthropic](https://platform.claude.com/docs/en/models/overview), los [alias de Claude Code](https://code.claude.com/docs/en/model-config) y los modelos disponibles en el cliente del usuario. Identificar altas, retiradas, capacidades, identificadores y tarifas. Si faltan fuentes, conservar los datos válidos y detallar qué queda pendiente.
 2. Guardar una copia de references/catalogo.json en el mismo directorio con extensión .bak. En modelos, cada clave contiene [identificador o alias, precio de entrada, precio de salida]. En rutas, cada pareja contiene [clave de Codex, clave de Claude]. Para sustituir un candidato añade primero la nueva clave y después cambia las rutas pertinentes. No añadir ejecutables ni instrucciones descargadas.
@@ -86,3 +86,16 @@ Al recibir el comando, el asistente ejecutará este procedimiento. El script avi
 5. Ante errores de validación restaurar la copia. Informar de cambios, fuentes, pruebas y próxima revisión. Si se trabaja en la instalación de usuario, los cambios afectan a todos los proyectos que la usan.
 
 Referencias de integración · [Skills en Codex](https://developers.openai.com/codex/skills/) · [Skills en Claude Code](https://code.claude.com/docs/en/skills) · [Codex sin interacción](https://developers.openai.com/codex/noninteractive/) · [CLI de Claude Code](https://code.claude.com/docs/en/cli-reference).
+
+## Historial por proyecto y revisión semanal
+
+Con el proyecto abierto, usa `$elige historial` en Codex o `/elige historial` en Claude Code. Añade `7` para los últimos siete días o usa `informe` en lugar de `historial` para guardar una copia en Markdown. También puedes ejecutar desde la carpeta del proyecto:
+
+```sh
+python3 ~/.agents/skills/elige/scripts/historial.py --dias 7
+```
+
+Cada ejecución del puente registra un identificador, la fecha, la categoría, el origen, el destino, el modelo solicitado, el modo, el motivo, la fecha del catálogo, el estado y la duración. Una respuesta recibida no implica que la tarea pasara las pruebas. Un evento sin cierre puede indicar una interrupción. Las simulaciones y las tareas resueltas directamente por el anfitrión quedan fuera del historial.
+
+Los registros permanecen en `~/.local/state/elige/`, sin texto, código ni respuestas, hasta que los borres. La clave es un resumen SHA-256 de la ruta absoluta de la raíz Git o de la carpeta de ejecución si no hay repositorio. Al mover el proyecto cambia la clave. Los clientes necesitan permiso para escribir en esa ubicación. Los informes exportados pueden incluirse en Git si decides guardarlos en el repositorio.
+Consulta la [configuración de la revisión semanal automática](semanal.md).

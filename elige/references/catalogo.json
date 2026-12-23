@@ -1,6 +1,6 @@
 {
   "revisado": "2026-12-23",
-  "dias_revision": 30,
+  "dias_revision": 7,
   "modelos": {
     "codex": {
       "luna": ["gpt-6-luna",0.1,0.5],

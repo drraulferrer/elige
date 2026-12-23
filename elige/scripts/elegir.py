@@ -1,5 +1,7 @@
 """Selector para una sola tarea. Simula salvo petición expresa de ejecución."""
 import argparse, datetime, json, pathlib, re, shutil, subprocess, sys, tempfile
+sys.dont_write_bytecode = True
+from historial import Registro
 base = pathlib.Path(__file__).resolve().parents[1]
 cat = json.loads((base/'references/catalogo.json').read_text())
 hosts = ['codex','claude']
@@ -31,8 +33,11 @@ for h,m in zip(hosts,cat['rutas'][a.tipo]):
         options.append((i*3+o,h!=a.origen,h,name))
 if not options:
     sys.exit('Falta el CLI permitido. No se ha enviado la tarea.')
-_,_,h,name=min(options)
-print(json.dumps(dict(destino=h,modelo_solicitado=name,tipo=a.tipo,simulacion=not a.ejecutar)),flush=True)
+coste,_,h,name=min(options)
+motivo = ('destino explícito' if a.modo in hosts else 'mismo proveedor' if a.modo=='local'
+          else 'único CLI' if len(options)==1 else 'empate, mismo proveedor'
+          if all(item[0]==coste for item in options) else 'menor coste estimado')
+print(json.dumps(dict(motivo=motivo,destino=h,modelo_solicitado=name,tipo=a.tipo,simulacion=not a.ejecutar)),flush=True)
 if not a.ejecutar:
     sys.exit(0)
 if sys.stdin.isatty():
@@ -51,15 +56,22 @@ with tempfile.TemporaryDirectory() as d:
     else:
         cmd=['claude','-p','--model',name,'--tools','','--disable-slash-commands',
              '--strict-mcp-config','--no-session-persistence','--permission-mode','dontAsk']
+    registro = Registro(origen=a.origen, destino=h, modelo=name, tipo=a.tipo,
+                        modo=a.modo, motivo=motivo, catalogo=cat['revisado'])
     try:
-        r=subprocess.run(cmd,cwd=d,input=msg,text=True,capture_output=True,timeout=600)
-    except (OSError,subprocess.TimeoutExpired):
-        sys.exit('Error al ejecutar o tiempo agotado. Comprueba el CLI.')
-    if r.returncode:
-        sys.exit('El CLI terminó con error %s. Revisa sesión, modelo y cuota. Sin reenvío.'%r.returncode)
-    if h=='codex' and not out.is_file():
-        sys.exit('Codex no devolvió el archivo de respuesta.')
-    answer=out.read_text() if h=='codex' else r.stdout
-    if not answer.strip():
-        sys.exit('Respuesta vacía.')
+        try:
+            r=subprocess.run(cmd,cwd=d,input=msg,text=True,capture_output=True,timeout=600)
+        except (OSError,subprocess.TimeoutExpired):
+            sys.exit('Error al ejecutar o tiempo agotado. Comprueba el CLI.')
+        if r.returncode:
+            sys.exit('El CLI terminó con error %s. Revisa sesión, modelo y cuota. Sin reenvío.'%r.returncode)
+        if h=='codex' and not out.is_file():
+            sys.exit('Codex no devolvió el archivo de respuesta.')
+        answer=out.read_text() if h=='codex' else r.stdout
+        if not answer.strip():
+            sys.exit('Respuesta vacía.')
+    except BaseException:
+        registro.guardar('error')
+        raise
+    registro.guardar('respuesta')
     print(answer)
