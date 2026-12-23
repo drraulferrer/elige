@@ -2,6 +2,24 @@
 
 Selecciona un modelo para cada tarea en Codex y Claude Code. Puedes trabajar con un solo proveedor o delegar en el otro sin cambiar el modelo del chat principal.
 
+## Cómo funciona
+
+**Si usas Codex y Claude Code**, Elige compara el candidato de cada proveedor y se queda con el de menor coste de referencia. En el ejemplo, una migración pedida desde Codex acaba en Opus, y Codex revisa la propuesta antes de aplicarla.
+
+![Elige con los dos servicios: un personaje sostiene una balanza con Astra, de Codex, y Opus, de Claude; pesa menos Opus, así que a Claude le llega solo el texto necesario y vuelve una propuesta que Codex revisa y aplica](docs/elige-1-con-los-dos.png)
+
+**Si usas solo Codex**, la elección depende de la dificultad del encargo.
+
+![Elige solo con Codex: cuatro martillos de menor a mayor, Luna, Terra, Sol y Astra; para crear pruebas de una función el personaje descuelga Sol](docs/elige-2-solo-codex.png)
+
+**Si usas solo Claude Code**, ocurre lo mismo con sus modelos.
+
+![Elige solo con Claude Code: cuatro martillos de menor a mayor, Haiku, Sonnet, Opus y Fable; para crear pruebas de una función el personaje descuelga Sonnet](docs/elige-3-solo-claude.png)
+
+Si tienes instalados los dos clientes y quieres quedarte en uno, escribe `local` delante del encargo, porque el modo automático puede cruzar de proveedor. Los dibujos recogen el catálogo del 23 de diciembre de 2026.
+
+<sub>Estilo de los dibujos basado en [Ian Xiaohei Illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations), de Ian (licencia MIT).</sub>
+
 ## Instalación
 
 Necesitas macOS o Linux, Python 3.9 o posterior y al menos uno de los dos clientes de terminal con sesión iniciada. Para delegación cruzada necesitas ambos.
