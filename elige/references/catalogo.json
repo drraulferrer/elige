@@ -1,0 +1,27 @@
+{
+  "revisado": "2026-12-23",
+  "dias_revision": 30,
+  "modelos": {
+    "codex": {
+      "luna": ["gpt-6-luna",0.1,0.5],
+      "terra": ["gpt-6.1-terra",1,5],
+      "sol": ["gpt-6.2-sol",2,10],
+      "astra": ["gpt-6.3-astra",8,40]
+    },
+    "claude": {
+      "haiku": ["haiku",0.1,0.5],
+      "sonnet": ["sonnet",2,10],
+      "opus": ["opus",4,20],
+      "fable": ["fable",8,40]
+    }
+  },
+  "rutas": {
+    "simple": ["luna","haiku"],
+    "texto": ["terra","sonnet"],
+    "visual": ["terra","sonnet"],
+    "profesional": ["sol","sonnet"],
+    "codigo": ["sol","sonnet"],
+    "proyecto": ["astra","opus"],
+    "experto": ["astra","fable"]
+  }
+}

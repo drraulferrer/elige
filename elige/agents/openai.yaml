@@ -1,0 +1,6 @@
+interface:
+  display_name: "Elige modelo"
+  short_description: "Selecciona un modelo y delega una tarea concreta"
+  default_prompt: "Usa $elige para seleccionar el modelo adecuado para esta tarea."
+policy:
+  allow_implicit_invocation: false
