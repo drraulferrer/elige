@@ -8,7 +8,7 @@ Usa los argumentos del usuario tras /elige o $elige. Si faltan, muestra un ejemp
 
 ## Historial del proyecto
 
-Si el primer argumento es historial o informe, trabaja desde la raíz del proyecto solicitado. Ejecuta python3 "<carpeta>/scripts/historial.py" con --dias N si el usuario indica un período, por ejemplo historial 7. Sin período incluye todo. Muestra totales, modelos, sentidos, motivos y eventos. Para informe guarda la salida Markdown en el archivo pedido o en un nuevo Elige-delegaciones-FECHA.md del proyecto sin sobrescribir. No delegues la consulta. Si el usuario pide historial de otra carpeta cambia el directorio de trabajo a esa raíz para la consulta. No atribuyas calidad a una respuesta ni conviertas un alias en versión confirmada.
+Si el primer argumento es historial o informe, trabaja desde la raíz del proyecto solicitado. Ejecuta python3 "<carpeta>/scripts/historial.py" con --dias N si el usuario indica un período, por ejemplo historial 7. Sin período incluye todo. Si indica chat añade --chat codex o --chat claude según el anfitrión real. Si indica proyecto o no especifica ámbito, omite --chat para incluir todos los chats del proyecto. Si falta el identificador, no sustituyas por el proyecto sin avisar. Muestra totales, modelos, sentidos, motivos y eventos. Para informe guarda la salida Markdown en el archivo pedido o en un nuevo Elige-delegaciones-FECHA.md del proyecto sin sobrescribir. No delegues la consulta. Si el usuario pide historial de otra carpeta cambia el directorio de trabajo a esa raíz para la consulta. No atribuyas calidad a una respuesta ni conviertas un alias en versión confirmada.
 
 ## Selección
 

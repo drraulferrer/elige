@@ -2,8 +2,11 @@
 import argparse, datetime, json, pathlib, re, shutil, subprocess, sys, tempfile
 sys.dont_write_bytecode = True
 from historial import Registro
+from semanal import aplicar, recuperar
 base = pathlib.Path(__file__).resolve().parents[1]
 cat = json.loads((base/'references/catalogo.json').read_text())
+recuperar()
+cat = aplicar(cat)
 hosts = ['codex','claude']
 def check(ok):
     if not ok:

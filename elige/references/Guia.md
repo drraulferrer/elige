@@ -21,7 +21,7 @@ En Codex CLI también puedes abrir `/skills` y elegir la skill. Los selectores y
 
 Descomprime el ZIP. Desde la raíz de un proyecto ejecuta `sh "/ruta/al/paquete/instalar.sh" proyecto`, sustituyendo la ruta por la real. Para disponer de la skill en todos tus proyectos, usa `usuario` en lugar de `proyecto`. Elige un solo ámbito para evitar duplicados. Abre otra sesión si no aparece. El instalador conserva destinos existentes y funciona aunque solo tengas uno de los dos clientes. Cada cliente que vayas a utilizar debe tener sesión iniciada.
 
-El directorio principal es `.agents/skills/elige`. La entrada de Claude en `.claude/skills/elige` comparte scripts y referencias mediante enlaces relativos. Las dos entradas tienen cabeceras distintas para limitar la activación a peticiones explícitas. Para desinstalar, retira solo esas dos carpetas del ámbito elegido. Conserva una copia del catálogo si lo has personalizado.
+El directorio principal es `.agents/skills/elige`. La entrada de Claude en `.claude/skills/elige` comparte scripts y referencias mediante enlaces relativos. Las dos entradas tienen cabeceras distintas para limitar la activación a peticiones explícitas. Para desinstalar la última copia, ejecuta `sh instalar.sh desactivar` desde el clon y retira solo esas dos carpetas del ámbito elegido. Conserva una copia del catálogo si lo has personalizado.
 
 ## 2. Qué decide el selector
 
@@ -77,7 +77,7 @@ La tabla expresa criterios de trabajo, sin garantías estadísticas. Un modelo m
 
 ## 5. Mantenimiento con «actualizar»
 
-Al recibir el comando, el asistente ejecutará este procedimiento. El script avisa al alcanzar 7 días desde la revisión. El aviso no programa procesos en segundo plano.
+Al recibir el comando, el asistente ejecutará este procedimiento. El script avisa al alcanzar 7 días desde la revisión. La revisión automática del instalador es independiente del comando manual.
 
 1. Consultar los [modelos de OpenAI](https://developers.openai.com/api/docs/models), los [modelos de Anthropic](https://platform.claude.com/docs/en/models/overview), los [alias de Claude Code](https://code.claude.com/docs/en/model-config) y los modelos disponibles en el cliente del usuario. Identificar altas, retiradas, capacidades, identificadores y tarifas. Si faltan fuentes, conservar los datos válidos y detallar qué queda pendiente.
 2. Guardar una copia de references/catalogo.json en el mismo directorio con extensión .bak. En modelos, cada clave contiene [identificador o alias, precio de entrada, precio de salida]. En rutas, cada pareja contiene [clave de Codex, clave de Claude]. Para sustituir un candidato añade primero la nueva clave y después cambia las rutas pertinentes. No añadir ejecutables ni instrucciones descargadas.
@@ -87,7 +87,17 @@ Al recibir el comando, el asistente ejecutará este procedimiento. El script avi
 
 Referencias de integración · [Skills en Codex](https://developers.openai.com/codex/skills/) · [Skills en Claude Code](https://code.claude.com/docs/en/skills) · [Codex sin interacción](https://developers.openai.com/codex/noninteractive/) · [CLI de Claude Code](https://code.claude.com/docs/en/cli-reference).
 
-## Historial por proyecto y revisión semanal
+## Historial de un chat o de todo el proyecto
+
+| Consulta | Claude Code | Codex |
+|---|---|---|
+| Ver esta conversación | `/elige historial chat` | `$elige historial chat` |
+| Ver el proyecto completo | `/elige historial proyecto` | `$elige historial proyecto` |
+| Exportar el chat | `/elige informe chat` | `$elige informe chat` |
+| Exportar 30 días del proyecto | `/elige informe proyecto 30` | `$elige informe proyecto 30` |
+
+El filtro de chat usa una huella del identificador de sesión que facilita el cliente. Incluye las delegaciones registradas con esta función en el proyecto abierto. Las entradas antiguas o sin identificador solo aparecen en la vista de proyecto. El historial es local a la cuenta y al equipo.
+
 
 Con el proyecto abierto, usa `$elige historial` en Codex o `/elige historial` en Claude Code. Añade `7` para los últimos siete días o usa `informe` en lugar de `historial` para guardar una copia en Markdown. También puedes ejecutar desde la carpeta del proyecto:
 

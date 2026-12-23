@@ -1,7 +1,10 @@
 #!/bin/sh
 set -eu
 src=$(cd "$(dirname "$0")/elige" && pwd)
+programar="$(dirname "$src")/programar.py"
 case "${1:-}" in
+  desactivar) exec python3 -I "$programar" --quitar;;
+  activar) exec python3 -I "$programar";;
   usuario) root="$HOME";;
   proyecto) root="$PWD";;
   *) echo 'Ejecuta con usuario o proyecto como argumento.'; exit 2;;
@@ -18,3 +21,4 @@ disable-model-invocation: true
 ' "$a/SKILL.md" > "$b/SKILL.md"
 for item in scripts references; do ln -s "../../../.agents/skills/elige/$item" "$b/$item"; done
 echo "Instalado en $a y $b"
+python3 -I "$programar"

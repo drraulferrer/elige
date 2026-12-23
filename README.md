@@ -42,7 +42,7 @@ Abre una sesión nueva. Si prefieres instalar solo en un proyecto, desde la raí
 | Elegir según tarea y coste | `$elige crea pruebas para esta función` | `/elige crea pruebas para esta función` |
 | Revisar el catálogo | `$elige actualizar` | `/elige actualizar` |
 
-El asistente clasifica la tarea y el script compara los candidatos de la categoría. En empate se prefiere el proveedor de origen. El catálogo incluye precios API de referencia y alias. La disponibilidad depende de tu cuenta. El aviso de revisión a los 7 días no actualiza modelos en segundo plano.
+El asistente clasifica la tarea y el script compara los candidatos de la categoría. En empate se prefiere el proveedor de origen. El catálogo incluye precios API de referencia y alias. La disponibilidad depende de tu cuenta. El instalador configura la revisión automática cada lunes a las 09:00, incluso con un solo cliente. Sin programador, se recupera al usar la skill tras siete días.
 
 **Privacidad y cuota.** El modo automático puede enviar fragmentos de texto a otro proveedor y consumir cuota adicional. No compartas secretos. El modo local sigue utilizando la nube del proveedor actual. El asistente principal revisa las propuestas y aplica los cambios al proyecto. La delegación requiere permisos de ejecución y acceso a la red.
 
@@ -57,7 +57,17 @@ Consulta la [guía de selección, mantenimiento y desinstalación](elige/referen
 
 [Licencia MIT](LICENSE)
 
-## Historial por proyecto y revisión semanal
+## Historial de un chat o de todo el proyecto
+
+| Consulta | Claude Code | Codex |
+|---|---|---|
+| Ver esta conversación | `/elige historial chat` | `$elige historial chat` |
+| Ver el proyecto completo | `/elige historial proyecto` | `$elige historial proyecto` |
+| Exportar el chat | `/elige informe chat` | `$elige informe chat` |
+| Exportar 30 días del proyecto | `/elige informe proyecto 30` | `$elige informe proyecto 30` |
+
+El filtro de chat usa una huella del identificador de sesión que facilita el cliente. Incluye las delegaciones registradas con esta función en el proyecto abierto. Las entradas antiguas o sin identificador solo aparecen en la vista de proyecto. El historial es local a la cuenta y al equipo.
+
 
 Con el proyecto abierto, usa `$elige historial` en Codex o `/elige historial` en Claude Code. Añade `7` para los últimos siete días o usa `informe` en lugar de `historial` para guardar una copia en Markdown. También puedes ejecutar desde la carpeta del proyecto:
 
