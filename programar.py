@@ -1,75 +1,120 @@
-"""Instala una sola revisión por cuenta del sistema, compartida entre proyectos."""
+"""Revisión semanal voluntaria. Una sola por cuenta del sistema, compartida entre proyectos."""
 from pathlib import Path
 import os
 import plistlib
 import shutil
 import subprocess
 import sys
+import time
 
 home = Path.home()
 state = home/'.local/state/elige/semanal'
 label = 'com.github.drraulferrer.elige'
 worker = state/'semanal.py'
-python = sys.executable
-remove = '--quitar' in sys.argv
-state.mkdir(mode=0o700, parents=True, exist_ok=True)
+plist = home/'Library/LaunchAgents'/(label+'.plist')
+domain = 'gui/'+str(os.getuid())
+units = Path(os.environ.get('XDG_CONFIG_HOME') or home/'.config')/'systemd/user'
+timer, service = units/(label+'.timer'), units/(label+'.service')
+mac = sys.platform == 'darwin'
 
 
-def run(*args, optional=False):
-    return subprocess.run(args, check=not optional, stderr=subprocess.DEVNULL if optional else None)
+def run(*args):
+    return subprocess.run(args, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
 
 
-def mac():
-    plist = home/'Library/LaunchAgents'/(label+'.plist')
-    domain = 'gui/'+str(os.getuid())
-    run('launchctl','bootout',domain+'/'+label, optional=True)
-    if remove:
-        plist.unlink(missing_ok=True)
-        return
-    plist.parent.mkdir(parents=True, exist_ok=True)
-    plist.write_bytes(plistlib.dumps(dict(Label=label, ProgramArguments=[
-        python,'-I',str(worker),'--ahora'],
-        StartCalendarInterval=dict(Weekday=1, Hour=9, Minute=0),
-        StandardErrorPath=str(state/'errores.log'))))
-    run('launchctl','bootstrap',domain,str(plist))
+def exigir(*args):
+    r = run(*args)
+    if r.returncode:
+        raise OSError(f'{args[0]}: {r.stderr.strip() or r.returncode}')
 
 
-def linux():
-    units = Path(os.environ.get('XDG_CONFIG_HOME',home/'.config'))/'systemd/user'
-    timer = units/(label+'.timer')
-    service = units/(label+'.service')
-    if remove:
-        run('systemctl','--user','disable','--now',timer.name,optional=True)
-        for file in (timer, service):
-            file.unlink(missing_ok=True)
+def cargada():
+    """Pregunta al sistema; no se fía de que la orden de parar haya ido bien."""
+    if mac:
+        codigo, no_esta = run('launchctl', 'print', domain+'/'+label).returncode, (113,)
     else:
-        units.mkdir(parents=True, exist_ok=True)
-        def quote(value):
-            if '\n' in value or '\r' in value:
-                raise ValueError('Ruta inválida')
-            return '"'+value.replace('\\','\\\\').replace('"','\\"').replace('%','%%').replace('$','$$')+'"'
-        service.write_text('[Unit]\nDescription=Elige weekly model check\n[Service]\nType=oneshot\nExecStart='+
-                           quote(python)+' -I '+quote(str(worker))+' --ahora\n')
-        timer.write_text('[Unit]\nDescription=Elige weekly model check\n[Timer]\nOnCalendar=Mon *-*-* 09:00:00\nPersistent=true\n[Install]\nWantedBy=timers.target\n')
-    run('systemctl','--user','daemon-reload')
-    if not remove:
-        run('systemctl','--user','enable','--now',timer.name)
+        codigo, no_esta = run('systemctl', '--user', 'is-active', '--quiet', timer.name).returncode, (3, 4)
+    if codigo and codigo not in no_esta:
+        raise OSError(f'el sistema no responde si la tarea está activa (código {codigo})')
+    return codigo == 0
 
 
-if not remove:
+def parar():
+    if not mac and not shutil.which('systemctl') and not timer.exists():
+        return  # sin systemd no pudo programarse nada
+    if mac:
+        run('launchctl', 'bootout', domain+'/'+label)
+    else:
+        run('systemctl', '--user', 'disable', '--now', timer.name)
+    for _ in range(20):
+        if not cargada():
+            return
+        time.sleep(0.25)
+    raise OSError('la tarea sigue activa')
+
+
+def quitar():
+    parar()
+    for f in (plist,) if mac else (timer, service):
+        f.unlink(missing_ok=True)
+    if not mac:
+        run('systemctl', '--user', 'daemon-reload')
+    (state/'activado').unlink(missing_ok=True)
+
+
+def poner():
+    parar()
+    try:
+        registrar()
+    except (OSError, ValueError):
+        # Sin restos: un archivo a medias se cargaría en el siguiente inicio de sesión.
+        for f in (plist,) if mac else (timer, service):
+            f.unlink(missing_ok=True)
+        (state/'activado').unlink(missing_ok=True)
+        raise
+
+
+def registrar():
+    state.mkdir(mode=0o700, parents=True, exist_ok=True)
     tmp = state/'semanal.tmp'
-    shutil.copyfile(Path(__file__).parent/'elige/scripts/semanal.py', tmp)
+    shutil.copyfile(Path(__file__).resolve().parent/'elige/scripts/semanal.py', tmp)
     os.replace(tmp, worker)
-    (state/'desactivado').unlink(missing_ok=True)
+    # python3 se busca al ejecutar: no se ata a una ruta que una actualización pueda mover.
+    if mac:
+        plist.parent.mkdir(parents=True, exist_ok=True)
+        plist.write_bytes(plistlib.dumps(dict(
+            Label=label, ProgramArguments=['/usr/bin/env', 'python3', '-I', str(worker), '--ahora'],
+            EnvironmentVariables=dict(PATH='/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin'),
+            StartCalendarInterval=dict(Weekday=1, Hour=9, Minute=0),
+            StandardErrorPath=str(state/'errores.log'))))
+        exigir('launchctl', 'bootstrap', domain, str(plist))
+    else:
+        ruta = str(worker)
+        if '\n' in ruta or '\r' in ruta:
+            raise ValueError('ruta inválida')
+        for a, b in (('\\', '\\\\'), ('"', '\\"'), ('%', '%%'), ('$', '$$')):
+            ruta = ruta.replace(a, b)
+        units.mkdir(parents=True, exist_ok=True)
+        service.write_text('[Unit]\nDescription=Elige weekly price check\n[Service]\nType=oneshot\n'
+                           f'ExecStart=/usr/bin/env python3 -I "{ruta}" --ahora\n')
+        timer.write_text('[Unit]\nDescription=Elige weekly price check\n[Timer]\nOnCalendar=Mon *-*-* 09:00:00\n'
+                         'Persistent=true\n[Install]\nWantedBy=timers.target\n')
+        exigir('systemctl', '--user', 'daemon-reload')
+        exigir('systemctl', '--user', 'enable', '--now', timer.name)
+    (state/'activado').touch()
+
+
+if '--quitar' in sys.argv:
+    try:
+        quitar()
+    except OSError as e:
+        sys.exit(f'NO se ha podido desactivar la revisión semanal: {e}')
+    print('Revisión semanal desactivada y comprobada.')
 else:
-    (state/'desactivado').touch()
-try:
-    (mac if sys.platform == 'darwin' else linux)()
-    print('Revisión semanal desactivada.' if remove else 'Revisión semanal programada para los lunes a las 09:00.')
-except (OSError, ValueError, subprocess.CalledProcessError) as error:
-    print('Programador del sistema no disponible:',error,file=sys.stderr)
-    if not remove:
-        print('Revisión al usar Elige si han pasado siete días.')
-if not remove:
-    if subprocess.run([python,'-I',str(worker),'--ahora']).returncode:
-        print('Revisión inicial pendiente. Se conserva el catálogo local.', file=sys.stderr)
+    try:
+        poner()
+    except (OSError, ValueError) as e:
+        sys.exit(f'No se ha podido programar la revisión semanal: {e}')
+    print('Revisión semanal programada para los lunes a las 09:00. Primera consulta de precios ahora.')
+    if subprocess.run([sys.executable, '-I', str(worker), '--ahora']).returncode:
+        print('La primera consulta no salió completa. Se conservan los precios instalados.', file=sys.stderr)

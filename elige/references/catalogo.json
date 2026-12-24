@@ -1,6 +1,7 @@
 {
-  "revisado": "2026-12-23",
-  "dias_revision": 7,
+  "rutas_revisadas": "2026-12-23",
+  "precios_revisados": "2026-12-23",
+  "dias_revision": 30,
   "modelos": {
     "codex": {
       "luna": ["gpt-6-luna",0.1,0.5],

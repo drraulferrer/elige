@@ -6,30 +6,24 @@ Guía de uso y especificación de la skill · Edición 24 de diciembre de 2026
 
 ## 1. Comandos
 
-| Intención | Desde Codex | Desde Claude Code |
-|---|---|---|
-| Elegir y resolver sin salir de tu proveedor | `$elige crea pruebas para LoginViewModel` | `/elige crea pruebas para LoginViewModel` |
-| Ver la elección sin enviar la tarea a un segundo modelo | `$elige plan auto migra UIKit a SwiftUI` | `/elige plan auto migra UIKit a SwiftUI` |
-| Comparar los dos proveedores y permitir el cruce | `$elige auto optimiza esta consulta` | `/elige auto optimiza esta consulta` |
-| Delegar al otro proveedor | `$elige claude revisa esta arquitectura` | `/elige codex diagnostica este bloqueo` |
-| Simular un destino obligatorio | `$elige plan claude resume esta reunión` | `/elige plan codex resume esta reunión` |
-| Revisar nuevos modelos | `$elige actualizar` | `/elige actualizar` |
+En Codex usa `$elige`; en Claude Code, `/elige`. Las opciones van al principio y llevan dos guiones.
 
-En Codex CLI también puedes abrir `/skills` y elegir la skill. Los selectores y la disponibilidad cambian según el cliente. Estos comandos requieren un entorno con skills locales, terminal y Python 3.9 o posterior. Un chat web sin acceso a los ejecutables solo puede aplicar la recomendación de esta guía. «Local» es el modo predeterminado: usa un único proveedor y puede enviar datos a su nube.
+| Intención | Orden |
+|---|---|
+| Ver la elección sin enviar nada | `--plan` |
+| Quedarse en el proveedor actual (predeterminado) | `--local` o nada |
+| Comparar los dos; puede cruzar | `--auto` |
+| Obligar el destino | `--codex` o `--claude` |
+| Historial o informe | `--historial`, `--informe`, con `chat` o `proyecto` y días |
+| Revisar el catálogo | `--actualizar` |
 
-### Instalación portátil en macOS o Linux
-
-Descomprime el ZIP. Desde la raíz de un proyecto ejecuta `sh "/ruta/al/paquete/instalar.sh" proyecto`, sustituyendo la ruta por la real. Para disponer de la skill en todos tus proyectos, usa `usuario` en lugar de `proyecto`. Elige un solo ámbito para evitar duplicados. Abre otra sesión si no aparece. El instalador no sobrescribe destinos existentes, no programa tareas y funciona aunque solo tengas uno de los dos clientes. Cada cliente que vayas a utilizar debe tener sesión iniciada.
-
-El directorio principal es `.agents/skills/elige`. La entrada de Claude en `.claude/skills/elige` comparte scripts y referencias mediante enlaces relativos. Las dos entradas tienen cabeceras distintas para limitar la activación a peticiones explícitas. Para renovar una instalación usa `sh instalar.sh actualizar usuario` y para retirarla `sh instalar.sh desinstalar usuario`, o `proyecto` desde la raíz del proyecto. Las dos órdenes guardan lo anterior en `~/.local/state/elige/copias/`, incluido el catálogo si lo habías personalizado. Al retirar la última copia, ejecuta también `sh instalar.sh desactivar` si programaste la revisión semanal.
+Requiere un entorno con skills locales, terminal y Python 3.9 o posterior. Instalación, renovación y retirada: `sh instalar.sh`, explicado en el README. La carpeta principal es `.agents/skills/elige`; la de Claude, `.claude/skills/elige`, comparte scripts y referencias mediante enlaces. Instala en un solo ámbito, usuario o proyecto, para no duplicarla.
 
 ## 2. Qué decide el selector
 
-El anfitrión clasifica la tarea por significado y complejidad. El script aplica una regla reproducible a esa clasificación. El catálogo asocia a cada categoría un candidato por proveedor. Primero se respeta el proveedor solicitado y la política del proyecto, y sin indicación se usa el de origen. Con auto, entre candidatos instalados se usa el menor coste de referencia para tres tokens de entrada por cada uno de salida. En empate se prefiere el anfitrión. La proporción 3 a 1 es una hipótesis editable en el script. Las suscripciones, el esfuerzo, el contexto fijo de cada cliente y el coste del chat principal quedan fuera del cálculo, de modo que «menor coste de referencia» no equivale a ahorro demostrado.
+El anfitrión clasifica la tarea por significado y complejidad. El script aplica una regla reproducible a esa clasificación. El catálogo asocia a cada categoría un candidato por proveedor. Primero se respeta el proveedor solicitado y la política del proyecto. Por defecto se queda en el proveedor del chat. Con `--auto`, entre candidatos instalados se usa el menor precio de referencia para tres tokens de entrada por cada uno de salida. En empate se prefiere el anfitrión. La proporción 3 a 1 es una hipótesis editable en el script. Las suscripciones y el coste del chat principal quedan fuera del cálculo, así que el resultado no demuestra ahorro. En la única medición disponible, con diez tareas cortas, delegar costó un 76 % más que resolverlas en el chat.
 
-El catálogo fija también el esfuerzo por categoría en `esfuerzo` (`low`, `medium`, `high`, `xhigh` o `max`): `low` en simple, `high` en proyecto y experto, `medium` en las demás. Más esfuerzo consume más tokens de salida.
-
-| Categoría | Ejemplos y criterio de aceptación | Codex | Claude Code | Elección con `auto` y ambos clientes |
+| Categoría | Ejemplos y criterio de aceptación | Codex | Claude Code | Con `--auto` y ambos |
 |---|---|---|---|---|
 | simple | Correos, ortografía, traducción directa, clasificación, extraer campos. Comprobar nombres y omisiones. | Luna | Haiku | Anfitrión |
 | texto | Artículos, redes, guiones de presentaciones, documentación. Revisar tono y datos. | Terra | Sonnet | Terra |
@@ -41,22 +35,24 @@ El catálogo fija también el esfuerzo por categoría en `esfuerzo` (`low`, `med
 
 Un correo que anuncia una decisión financiera ya tomada puede ser simple. Decidir qué inversión recomendar requiere análisis y supervisión profesional. Si la implementación de un cambio pequeño exige entender varios módulos, usa proyecto. Ante un fallo persistente que no resuelve ese nivel, usa experto.
 
-**Ejemplo de principio a fin.** Ante una migración UIKit pedida en Codex con `auto` y ambos clientes disponibles, la categoría proyecto elige Opus. Codex reúne las interfaces necesarias y los criterios de compatibilidad. Claude propone cambios sobre el texto recibido. Codex revisa el parche, lo integra y ejecuta las pruebas disponibles. Sin `auto`, Codex pide Astra. A la inversa, Claude con `auto` puede solicitar a Terra la edición de documentación. Si falta el cliente de origen, la tarea no se envía al otro salvo que lo indiques como destino.
+**Ejemplo de principio a fin.** Ante una migración UIKit en Codex con ambos clientes disponibles, la categoría proyecto elige Opus. Codex reúne las interfaces necesarias y los criterios de compatibilidad. Claude propone cambios sobre el texto recibido. Codex revisa el parche, lo integra y ejecuta las pruebas disponibles. Eso ocurre con `--auto`; sin él, Codex pide Astra. Si falta el programa del chat actual, `--auto` se detiene en vez de cruzar.
+
+**Esfuerzo.** El catálogo fija cuánto razona el modelo en cada categoría: bajo en simple, alto en proyecto y experto, medio en el resto. Es una propuesta inicial, editable en `esfuerzo` y pendiente de medir. Sin fijarlo, Codex usa el valor de cada modelo, que en Astra es bajo.
 
 ## 3. Catálogo de referencia y coste
 
-Precios API orientativos en USD por millón de tokens de entrada y salida. Las tarifas de Haiku son mínimas. Los alias de Claude pueden resolver a otra versión según cuenta y configuración. Los ID de Codex también dependen de la cuenta.
+Precios API orientativos en USD por millón de tokens de entrada y salida. Las tarifas de Haiku son mínimas. Los alias de Claude pueden dar versiones distintas según cuenta y configuración; el historial guarda la que respondió. Los ID de Codex también dependen de la cuenta.
 
 | Modelo de referencia | Identificador solicitado | Entrada | Salida | Uso preferente |
 |---|---|---:|---:|---|
 | GPT-6 Luna | gpt-6-luna | 0,10 | 0,50 | Volumen y extracción |
-| Claude Haiku 5.5 | haiku | 0,10 | 0,50 | Clasificación rápida |
+| Claude Haiku (la versión que dé el alias) | haiku | 0,10 | 0,50 | Clasificación rápida |
 | GPT-6.1 Terra | gpt-6.1-terra | 1 | 5 | Redacción e interpretación visual |
 | GPT-6.2 Sol | gpt-6.2-sol | 2 | 10 | Programación y análisis habitual |
-| Claude Sonnet 5.6 | sonnet | 2 | 10 | Desarrollo acotado y documentos |
-| Claude Opus 5.6 | opus | 4 | 20 | Proyectos largos y arquitectura |
+| Claude Sonnet (la versión que dé el alias) | sonnet | 2 | 10 | Desarrollo acotado y documentos |
+| Claude Opus (la versión que dé el alias) | opus | 4 | 20 | Proyectos largos y arquitectura |
 | GPT-6.3 Astra | gpt-6.3-astra | 8 | 40 | Ingeniería y razonamiento exigente |
-| Claude Fable 5.2 | fable | 8 | 40 | Problemas difíciles de varios pasos |
+| Claude Fable (la versión que dé el alias) | fable | 8 | 40 | Problemas difíciles de varios pasos |
 
 Como hipótesis inicial para planificar volumen, se puede distribuir el trabajo entre tareas simples (20 %), redacción y visual (20 %), trabajo profesional y código (40 %), proyectos complejos (15 %) y casos expertos (5 %). El selector nunca impone estas cuotas.
 
@@ -75,39 +71,16 @@ Para imágenes, valorar GPT-Image-2.6 Sunburst en detalle y Flare en iteración.
 
 La tabla expresa criterios de trabajo, sin garantías estadísticas. Un modelo más potente puede seguir equivocándose. No se debe declarar que una prueba ha pasado sin ejecutarla.
 
-**Privacidad y ejecución.** Auto puede compartir el encargo y fragmentos con el otro proveedor, y por eso hay que escribirlo. El hijo trabaja en una carpeta temporal con el texto seleccionado y sin herramientas. En Codex se apagan terminal, conectores, extensiones y navegación, porque su modo de solo lectura permite leer todo el disco. Una versión de Codex que no reconozca alguna de esas claves la ignora. Para ese caso, el puente descarta la respuesta si aparece el uso de una herramienta, aunque lo leído ya habría llegado al proveedor. Las normas del proyecto solo viajan si el anfitrión las copia en el encargo. El anfitrión conserva la escritura. Estas opciones no garantizan aislamiento completo del equipo. Las configuraciones, políticas y mecanismos de autenticación de los clientes siguen siendo relevantes. No incluyas credenciales ni datos innecesarios. Un proceso adicional puede consumir cuota. El script comprueba la presencia del ejecutable. La disponibilidad real se conoce al realizar la solicitud. Si falla, no reenvía el contenido automáticamente. Solo se acepta una respuesta con la señal de final del cliente. Al agotarse los diez minutos o recibir una interrupción, el puente cierra el cliente y sus procesos. Un cierre forzado del propio puente (`kill -9`) no le da ocasión de hacerlo.
+**Privacidad y ejecución.** `--auto`, `--codex` y `--claude` pueden compartir el encargo con el otro proveedor. El hijo trabaja en una carpeta temporal y vacía, con texto seleccionado. Claude va sin herramientas ni personalizaciones. Codex va en solo lectura y con la terminal, los conectores y el navegador apagados: "solo lectura" impide escribir, pero no leer, y por eso no basta. El anfitrión conserva la escritura. Estas opciones no garantizan aislamiento completo del equipo. Las configuraciones, políticas y mecanismos de autenticación de los clientes siguen siendo relevantes. No incluyas credenciales ni datos innecesarios. Un proceso adicional puede consumir cuota. El script comprueba la presencia del ejecutable. La disponibilidad real se conoce al realizar la solicitud. Si falla, no reenvía el contenido automáticamente.
 
-## 5. Mantenimiento con «actualizar»
+## 5. Mantenimiento con `--actualizar`
 
-Al recibir el comando, el asistente ejecutará este procedimiento. El script avisa al alcanzar 7 días desde la revisión. La revisión de precios es independiente del comando manual.
+Al recibir el comando, el asistente ejecutará este procedimiento. El script avisa a los 30 días de la última revisión de rutas. La revisión semanal de precios es opcional, independiente y no apaga ese aviso.
 
 1. Consultar los [modelos de OpenAI](https://developers.openai.com/api/docs/models), los [modelos de Anthropic](https://platform.claude.com/docs/en/models/overview), los [alias de Claude Code](https://code.claude.com/docs/en/model-config) y los modelos disponibles en el cliente del usuario. Identificar altas, retiradas, capacidades, identificadores y tarifas. Si faltan fuentes, conservar los datos válidos y detallar qué queda pendiente.
-2. Guardar una copia de references/catalogo.json en el mismo directorio con extensión .bak. En modelos, cada clave contiene [identificador o alias, precio de entrada, precio de salida]. En rutas, cada pareja contiene [clave de Codex, clave de Claude]. Para sustituir un candidato añade primero la nueva clave y después cambia las rutas pertinentes. No añadir ejecutables ni instrucciones descargadas.
-3. Elegir por aptitud demostrada para la tarea, disponibilidad y coste. No promover por novedad. Si un candidato aún no está confirmado, documentarlo como pendiente sin activarlo. Actualizar las tablas de esta guía y la fecha revisado cuando la revisión esté completa.
-4. Ejecutar el script sin --ejecutar para cada categoría desde ambos orígenes, probando auto y local con los clientes disponibles. Comprobar también destinos obligatorios. Verificar que local no cruza proveedores y que el modelo solicitado existe. Las simulaciones no miden calidad. Para evaluar calidad con autorización, repetir tareas representativas no confidenciales y comparar pruebas superadas, correcciones, tiempo y coste.
+2. Guardar una copia de references/catalogo.json en el mismo directorio con extensión .bak. En modelos, cada clave contiene [identificador o alias, precio de entrada, precio de salida]. En rutas, cada pareja contiene [clave de Codex, clave de Claude]. En esfuerzo, cada categoría lleva low, medium, high, xhigh o max. Para sustituir un candidato añade primero la nueva clave y después cambia las rutas pertinentes. No añadir ejecutables ni instrucciones descargadas.
+3. Elegir por aptitud demostrada para la tarea, disponibilidad y coste. No promover por novedad. Si un candidato aún no está confirmado, documentarlo como pendiente sin activarlo. Actualizar las tablas de esta guía y las fechas `rutas_revisadas` y `precios_revisados` cuando la revisión esté completa.
+4. Ejecutar el script sin --ejecutar para cada categoría desde ambos orígenes, probando local y auto con los clientes disponibles. Comprobar también destinos obligatorios. Verificar que local no cruza proveedores y que el modelo solicitado existe. Las simulaciones no miden calidad. Para evaluar calidad con autorización, repetir tareas representativas no confidenciales y comparar pruebas superadas, correcciones, tiempo y coste.
 5. Ante errores de validación restaurar la copia. Informar de cambios, fuentes, pruebas y próxima revisión. Si se trabaja en la instalación de usuario, los cambios afectan a todos los proyectos que la usan.
 
 Referencias de integración · [Skills en Codex](https://developers.openai.com/codex/skills/) · [Skills en Claude Code](https://code.claude.com/docs/en/skills) · [Codex sin interacción](https://developers.openai.com/codex/noninteractive/) · [CLI de Claude Code](https://code.claude.com/docs/en/cli-reference).
-
-## Historial de un chat o de todo el proyecto
-
-| Consulta | Claude Code | Codex |
-|---|---|---|
-| Ver esta conversación | `/elige historial chat` | `$elige historial chat` |
-| Ver el proyecto completo | `/elige historial proyecto` | `$elige historial proyecto` |
-| Exportar el chat | `/elige informe chat` | `$elige informe chat` |
-| Exportar 30 días del proyecto | `/elige informe proyecto 30` | `$elige informe proyecto 30` |
-
-El filtro de chat usa una huella del identificador de sesión que facilita el cliente. Incluye las delegaciones registradas con esta función en el proyecto abierto. Las entradas antiguas o sin identificador solo aparecen en la vista de proyecto. El historial es local a la cuenta y al equipo.
-
-
-Con el proyecto abierto, usa `$elige historial` en Codex o `/elige historial` en Claude Code. Añade `7` para los últimos siete días o usa `informe` en lugar de `historial` para guardar una copia en Markdown. También puedes ejecutar desde la carpeta del proyecto:
-
-```sh
-python3 ~/.agents/skills/elige/scripts/historial.py --dias 7
-```
-
-Cada ejecución del puente registra un identificador, la fecha, la categoría, el origen, el destino, el modelo solicitado, el esfuerzo, el modo, el motivo, la fecha del catálogo, el estado, la duración y los tokens que declara el cliente. Claude informa además del modelo que respondió, que puede ser distinto del alias pedido. Una respuesta recibida no implica que la tarea pasara las pruebas. Un evento sin cierre puede indicar una interrupción. Las simulaciones y las tareas resueltas directamente por el anfitrión quedan fuera del historial.
-
-Los registros permanecen en `~/.local/state/elige/`, sin texto, código ni respuestas, hasta que los borres. La clave es un resumen SHA-256 de la ruta absoluta de la raíz Git o de la carpeta de ejecución si no hay repositorio. Al mover el proyecto cambia la clave. Los clientes necesitan permiso para escribir en esa ubicación. Los informes exportados pueden incluirse en Git si decides guardarlos en el repositorio.
-Consulta la [configuración de la revisión semanal](semanal.md).

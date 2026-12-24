@@ -34,11 +34,14 @@ class Registro:
         self.inicio = time.monotonic()
         self.guardar('iniciada')
 
-    def guardar(self, estado, **consumo):
+    def segundos(self):
+        return round(time.monotonic()-self.inicio, 2)
+
+    def guardar(self, estado, **uso):
         try:
             path = archivo()
             path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-            data = dict(self.datos, **consumo, estado=estado, segundos=round(time.monotonic()-self.inicio, 2))
+            data = dict(self.datos, **uso, estado=estado, segundos=self.segundos())
             fd = os.open(path, os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600)
             with os.fdopen(fd, 'ab') as f:
                 f.write((json.dumps(data)+'\n').encode())
@@ -46,22 +49,32 @@ class Registro:
             print('No se pudo guardar el historial local. Comprueba los permisos.', file=sys.stderr)
 
 
+CAMPOS = ('origen destino modelo modelo_real esfuerzo tipo motivo estado segundos entrada salida coste_usd').split()
+
+
+def suma(filas, campo):
+    return sum(r[campo] for r in filas if isinstance(r[campo], (int, float)))
+
+
 def informe():
     parser = argparse.ArgumentParser()
     parser.add_argument('--dias', type=int, default=0, help='0 incluye todo')
     parser.add_argument('--chat', choices=['codex','claude'])
     args = parser.parse_args()
+    if args.dias < 0:
+        sys.exit('--dias no puede ser negativo.')
     sesion = chat(args.chat) if args.chat else None
     if args.chat and not sesion:
         sys.exit('El cliente no ha facilitado el ID del chat. Prueba historial proyecto.')
     registros = {}
     if archivo().exists():
-        with archivo().open() as f:
+        with archivo().open(encoding='utf-8') as f:
             for linea in f:
                 try:
                     dato = json.loads(linea)
-                    registros[dato['id']] = dato
-                except (ValueError, KeyError):
+                    datetime.date.fromisoformat(dato['fecha'][:10])
+                    registros[dato['id']] = dict(dict.fromkeys(CAMPOS, '-'), **{k: v for k, v in dato.items() if v is not None})
+                except (ValueError, KeyError, TypeError):
                     print('Se omitió una entrada dañada.', file=sys.stderr)
     hoy = datetime.date.today()
     filas = [r for r in registros.values() if not args.dias or
@@ -72,18 +85,20 @@ def informe():
     print()
     print('Total',len(filas),'· Con respuesta',sum(r['estado']=='respuesta' for r in filas),
           '· Con error',sum(r['estado']=='error' for r in filas),
+          '· Canceladas',sum(r['estado']=='cancelada' for r in filas),
           '· Sin cierre',sum(r['estado']=='iniciada' for r in filas))
+    print('Tokens de entrada',suma(filas,'entrada'),'· de salida',suma(filas,'salida'),
+          '· Coste de referencia comunicado por Claude', f"{suma(filas,'coste_usd'):.4f} USD")
+    print('No incluye lo que gasta el chat principal ni el coste de Codex, que no lo comunica.')
     for (origen, destino, modelo), n in collections.Counter(
             (r['origen'],r['destino'],r['modelo']) for r in filas).most_common():
         print(f'- {origen} → {destino} ({modelo}) · {n}')
     if not filas:
         return
-    print('\n| Fecha local | ID | Categoría | Ruta | Modelo solicitado | Efectivo | Esfuerzo | Motivo | Estado | Tokens entrada / salida | s |')
-    print('|---|---|---|---|---|---|---|---|---|---:|---:|')
+    print('\n| Fecha local | ID | Categoría | Ruta | Modelo pedido | Modelo real | Esfuerzo | Motivo | Estado | s | Entrada | Salida | USD |')
+    print('|---|---|---|---|---|---|---|---|---|---:|---:|---:|---:|')
     for r in reversed(filas):
-        tokens = '%s / %s' % tuple(r.get(k) if r.get(k) is not None else '-' for k in ('tokens_entrada', 'tokens_salida'))
-        datos = dict(r, tokens=tokens, efectivo=r.get('modelo_efectivo') or 'sin confirmar', esfuerzo=r.get('esfuerzo', '-'))
-        print('| {fecha} | {id} | {tipo} | {origen} → {destino} | {modelo} | {efectivo} | {esfuerzo} | {motivo} | {estado} | {tokens} | {segundos} |'.format(**datos))
+        print('| {fecha} | {id} | {tipo} | {origen} → {destino} | {modelo} | {modelo_real} | {esfuerzo} | {motivo} | {estado} | {segundos} | {entrada} | {salida} | {coste_usd} |'.format(**r))
 
 
 if __name__ == '__main__':

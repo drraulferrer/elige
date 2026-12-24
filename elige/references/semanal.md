@@ -1,22 +1,17 @@
-# Revisión semanal
+# Revisión semanal de precios (opcional)
 
-Instalar Elige no programa nada. Si quieres la revisión de los lunes, `sh instalar.sh activar` registra una sola tarea para la cuenta del sistema y hace la comprobación inicial. Si esa comprobación no llega a hacerse (sin conexión o porque otra está en curso), lo indica. Funciona con Claude Code, Codex o los dos. No requiere claves de API, un cliente abierto ni una suscripción adicional.
+Elige no programa nada al instalarse. Si quieres que los precios se revisen solos, ejecuta `sh instalar.sh activar` desde el clon. Registra una sola tarea para toda tu cuenta del ordenador, aunque uses Elige en un solo proyecto, y hace una primera consulta.
 
-- **macOS** usa un LaunchAgent de usuario a las 09:00 del lunes, hora local.
-- **Linux** usa un temporizador de systemd del usuario con recuperación de ejecuciones perdidas.
-- **Sin tarea programada**, la primera selección tras siete días inicia la revisión en segundo plano. La nueva información estará disponible en la siguiente llamada. Para impedirla, usa `sh instalar.sh desactivar`.
+- **macOS**: LaunchAgent de usuario, lunes a las 09:00.
+- **Linux**: temporizador de systemd del usuario, con recuperación de ejecuciones perdidas.
+- Si el equipo estaba apagado, la primera delegación tras siete días la recupera en segundo plano. Simular con `--plan` nunca usa la red.
 
-El proceso lee por HTTPS las fichas de modelos destacados de [OpenAI](https://developers.openai.com/api/docs/models) y la [tabla de Anthropic](https://platform.claude.com/docs/en/models/overview). No envía archivos, historial ni encargos. No consume tokens de inferencia. Solo descarga datos de los proveedores. No actualiza el código instalado.
+Lee por HTTPS las fichas públicas de [OpenAI](https://developers.openai.com/api/docs/models) y la [tabla de Anthropic](https://platform.claude.com/docs/en/models/overview). No envía archivos, historial ni encargos, no gasta tokens y no actualiza el código instalado.
 
-Se aplican precios por millón de tokens para calcular el coste relativo. Elige mantiene las categorías y los alias de Claude Code. Solo adopta versiones superiores de la misma familia GPT cuando aparecen en el catálogo local de Codex. Las familias desconocidas quedan pendientes de evaluación. Las tablas de la guía son una fotografía de la fecha indicada. Para fijar precios e identificadores de familias concretas añade, por ejemplo, `"fijos": ["sol", "opus"]` al nivel superior de references/catalogo.json.
+**Qué cambia y qué no.** Cambia precios y, en Codex, adopta una versión superior de la misma familia si tu programa la ofrece. Eso puede variar qué proveedor sale más barato con `--auto`. No decide qué modelo conviene a cada tarea: esa fecha (`rutas_revisadas`) solo la cambia una persona con `--actualizar`, y Elige avisa cuando caduca. Para fijar familias añade `"fijos": ["sol", "opus"]` a references/catalogo.json.
 
-La copia compartida se guarda en `~/.local/state/elige/semanal/`. Consulta `estado.txt`, `catalogo.json` y la copia anterior `catalogo.bak`. Los datos se combinan con el catálogo de cada proyecto al elegir, sin modificar archivos del repositorio. Ante errores de conexión o cambios de formato se conserva la última copia válida. Si una familia desaparece, revisa el catálogo con el comando actualizar.
+Cada proveedor se consulta por separado: si falla uno, el otro se actualiza y se conservan los datos anteriores del que falló. Con la revisión activa, el fallo se avisa al usar Elige. Los datos están en `~/.local/state/elige/semanal/` (`precios.json` y `estado.json`).
 
-## Controles desde el clon
-
-- `sh instalar.sh desactivar` retira la programación para todos los proyectos de esta cuenta y desactiva la recuperación automática. Ejecútalo antes de quitar la última instalación.
-- `sh instalar.sh activar` configura la tarea. Repetirlo reemplaza la programación de Elige.
-- `python3 -I ~/.local/state/elige/semanal/semanal.py --ahora` fuerza una comprobación.
-- `ELIGE_SIN_RED=1` impide la recuperación en segundo plano para una invocación del selector. No cambia la programación del sistema.
-
-Las versiones anteriores al 24 de diciembre de 2026 programaban la tarea al instalar. Para retirarla, `sh instalar.sh desactivar`. Si programaste otra automatización de revisión, desactívala para evitar duplicados.
+- `sh instalar.sh desactivar` la retira, lo comprueba y avisa si no lo consigue.
+- `python3 -I ~/.local/state/elige/semanal/semanal.py --ahora` fuerza una consulta.
+- `ELIGE_SIN_RED=1` impide cualquier consulta en esa llamada.
