@@ -23,5 +23,14 @@
     "codigo": ["sol","sonnet"],
     "proyecto": ["astra","opus"],
     "experto": ["astra","fable"]
+  },
+  "esfuerzo": {
+    "simple": "low",
+    "texto": "medium",
+    "visual": "medium",
+    "profesional": "medium",
+    "codigo": "medium",
+    "proyecto": "high",
+    "experto": "high"
   }
 }

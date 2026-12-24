@@ -71,5 +71,5 @@ except (OSError, ValueError, subprocess.CalledProcessError) as error:
     if not remove:
         print('Revisión al usar Elige si han pasado siete días.')
 if not remove:
-    if subprocess.run([python,'-I',str(worker)]).returncode:
+    if subprocess.run([python,'-I',str(worker),'--ahora']).returncode:
         print('Revisión inicial pendiente. Se conserva el catálogo local.', file=sys.stderr)

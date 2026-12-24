@@ -77,19 +77,22 @@ def guardar(path, data):
 
 
 def actualizar(forzar=False):
+    """Devuelve True solo si el catálogo queda al día."""
     STATE.mkdir(parents=True, mode=0o700, exist_ok=True)
     with (STATE/'lock').open('a') as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            return
+            print('Otra revisión está en curso. Esta no se ha hecho.', file=sys.stderr)
+            return False
         hoy = dt.date.today()
         intento = STATE/'intento'
         if not forzar:
             if CACHE.exists() and (hoy - dt.date.fromtimestamp(CACHE.stat().st_mtime)).days < 7:
-                return
+                return True
             if intento.exists() and intento.read_text() == str(hoy):
-                return
+                print('Hoy ya hubo un intento sin éxito. Usa --ahora para repetirlo.', file=sys.stderr)
+                return False
         guardar(intento, str(hoy).encode())
         try:
             doc = descargar()
@@ -103,6 +106,7 @@ def actualizar(forzar=False):
             raise
         guardar(STATE/'estado.txt', mensaje.encode())
         print(mensaje)
+        return True
 
 
 def aplicar(cat):
@@ -140,10 +144,6 @@ def aplicar(cat):
     return cat
 
 
-if __name__ == '__main__':
-    actualizar('--ahora' in sys.argv)
-
-
 def recuperar():
     """Si el equipo estaba apagado o no tiene temporizador, recuperar al usar la skill."""
     if os.getenv('ELIGE_SIN_RED') == '1' or (STATE/'desactivado').exists():
@@ -160,3 +160,10 @@ def recuperar():
                          stderr=subprocess.DEVNULL, start_new_session=True)
     except OSError:
         pass
+
+
+if __name__ == '__main__':
+    if os.getenv('ELIGE_SIN_RED') == '1':
+        print('Sin red por ELIGE_SIN_RED. No se ha revisado.', file=sys.stderr)
+        sys.exit(3)
+    sys.exit(0 if actualizar('--ahora' in sys.argv) else 3)

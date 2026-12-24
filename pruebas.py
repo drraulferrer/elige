@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory() as d:
    if h not in installed:
     f.unlink(missing_ok=True)
     continue
-   f.write_text('#!'+sys.executable+'\nimport sys,pathlib\nassert "PRUEBA" in sys.stdin.read()\nif "-o" in sys.argv: pathlib.Path(sys.argv[sys.argv.index("-o")+1]).write_text("OK codex")\nelse: print("OK claude")\n')
+   f.write_text('#!'+sys.executable+'\nimport sys,pathlib\nassert "PRUEBA" in sys.stdin.read()\nimport json\nif sys.argv[1]=="exec": print(json.dumps(dict(type="item.completed",item=dict(type="agent_message",text="OK codex")))+chr(10)+json.dumps(dict(type="turn.completed")))\nelse: print(json.dumps(dict(type="result",subtype="success",is_error=False,result="OK claude")))\n')
    f.chmod(0o700)
   for origin,mode,t in itertools.product(installed,['auto','local','codex','claude'],'simple visual texto profesional codigo proyecto experto'.split()):
    res=subprocess.run([sys.executable,p,origin,t,mode,'--ejecutar'],env={'PATH':d,'HOME':d,'ELIGE_SIN_RED':'1','CODEX_THREAD_ID':'test-a','CLAUDE_CODE_SESSION_ID':'test-b'},input='PRUEBA',text=True,capture_output=True)

@@ -1,10 +1,10 @@
-# Revisión semanal automática
+# Revisión semanal
 
-Al instalar con `sh instalar.sh usuario` o `sh instalar.sh proyecto`, Elige registra una sola tarea para la cuenta del sistema y hace la comprobación inicial. Funciona con Claude Code, Codex o los dos. No requiere claves de API, un cliente abierto ni una suscripción adicional.
+Instalar Elige no programa nada. Si quieres la revisión de los lunes, `sh instalar.sh activar` registra una sola tarea para la cuenta del sistema y hace la comprobación inicial. Si esa comprobación no llega a hacerse (sin conexión o porque otra está en curso), lo indica. Funciona con Claude Code, Codex o los dos. No requiere claves de API, un cliente abierto ni una suscripción adicional.
 
 - **macOS** usa un LaunchAgent de usuario a las 09:00 del lunes, hora local.
 - **Linux** usa un temporizador de systemd del usuario con recuperación de ejecuciones perdidas.
-- **Sin programador disponible**, la primera selección tras siete días inicia la revisión en segundo plano. La nueva información estará disponible en la siguiente llamada. Esta recuperación también cubre instalaciones manuales de la carpeta de la skill que no pasaron por el instalador.
+- **Sin tarea programada**, la primera selección tras siete días inicia la revisión en segundo plano. La nueva información estará disponible en la siguiente llamada. Para impedirla, usa `sh instalar.sh desactivar`.
 
 El proceso lee por HTTPS las fichas de modelos destacados de [OpenAI](https://developers.openai.com/api/docs/models) y la [tabla de Anthropic](https://platform.claude.com/docs/en/models/overview). No envía archivos, historial ni encargos. No consume tokens de inferencia. Solo descarga datos de los proveedores. No actualiza el código instalado.
 
@@ -15,8 +15,8 @@ La copia compartida se guarda en `~/.local/state/elige/semanal/`. Consulta `esta
 ## Controles desde el clon
 
 - `sh instalar.sh desactivar` retira la programación para todos los proyectos de esta cuenta y desactiva la recuperación automática. Ejecútalo antes de quitar la última instalación.
-- `sh instalar.sh activar` vuelve a configurar la tarea. Repetirlo reemplaza la programación de Elige.
+- `sh instalar.sh activar` configura la tarea. Repetirlo reemplaza la programación de Elige.
 - `python3 -I ~/.local/state/elige/semanal/semanal.py --ahora` fuerza una comprobación.
 - `ELIGE_SIN_RED=1` impide la recuperación en segundo plano para una invocación del selector. No cambia la programación del sistema.
 
-Si usas una versión anterior, guarda tus personalizaciones, mueve las dos carpetas antiguas fuera de los directorios de skills y ejecuta el instalador actualizado. Si programaste otra automatización de revisión, desactívala para evitar duplicados.
+Las versiones anteriores al 24 de diciembre de 2026 programaban la tarea al instalar. Para retirarla, `sh instalar.sh desactivar`. Si programaste otra automatización de revisión, desactívala para evitar duplicados.

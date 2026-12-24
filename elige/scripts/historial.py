@@ -34,11 +34,11 @@ class Registro:
         self.inicio = time.monotonic()
         self.guardar('iniciada')
 
-    def guardar(self, estado):
+    def guardar(self, estado, **consumo):
         try:
             path = archivo()
             path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-            data = dict(self.datos, estado=estado, segundos=round(time.monotonic()-self.inicio, 2))
+            data = dict(self.datos, **consumo, estado=estado, segundos=round(time.monotonic()-self.inicio, 2))
             fd = os.open(path, os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600)
             with os.fdopen(fd, 'ab') as f:
                 f.write((json.dumps(data)+'\n').encode())
@@ -78,10 +78,12 @@ def informe():
         print(f'- {origen} → {destino} ({modelo}) · {n}')
     if not filas:
         return
-    print('\n| Fecha local | ID | Categoría | Ruta | Modelo solicitado | Motivo | Estado | s |')
-    print('|---|---|---|---|---|---|---|---:|')
+    print('\n| Fecha local | ID | Categoría | Ruta | Modelo solicitado | Efectivo | Esfuerzo | Motivo | Estado | Tokens entrada / salida | s |')
+    print('|---|---|---|---|---|---|---|---|---|---:|---:|')
     for r in reversed(filas):
-        print('| {fecha} | {id} | {tipo} | {origen} → {destino} | {modelo} | {motivo} | {estado} | {segundos} |'.format(**r))
+        tokens = '%s / %s' % tuple(r.get(k) if r.get(k) is not None else '-' for k in ('tokens_entrada', 'tokens_salida'))
+        datos = dict(r, tokens=tokens, efectivo=r.get('modelo_efectivo') or 'sin confirmar', esfuerzo=r.get('esfuerzo', '-'))
+        print('| {fecha} | {id} | {tipo} | {origen} → {destino} | {modelo} | {efectivo} | {esfuerzo} | {motivo} | {estado} | {tokens} | {segundos} |'.format(**datos))
 
 
 if __name__ == '__main__':
