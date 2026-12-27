@@ -28,3 +28,21 @@ Eran tareas de menos de tres minutos, con una sola repetición, sin cruzar a Cod
 | | | Elige | | | | | |
 
 **Regla propuesta:** decir que una categoría ahorra solo si, con Elige, el consumo total baja al menos un 15 % sin que bajen la nota ni los aciertos. Las categorías que no lo cumplan se resuelven en el chat. El 15 % es un punto de partida, no un dato.
+
+# ¿Detecta más errores el contraste?
+
+Medido el 27 de diciembre de 2026 con textos inventados y errores colocados a propósito: un presupuesto, un calendario, el resumen de un ensayo, un programa de curso, una ficha clínica y dos fragmentos de código, además de un texto sin errores. La primera tanda se revisó una vez y la segunda, más difícil, dos.
+
+| Manera de revisar | Modelo | Primera tanda | Segunda tanda | Tiempo sumado |
+|---|---|---:|---:|---:|
+| "Repasa lo que acabas de hacer" | Sonnet | 16 de 16 | 35 de 36 | 253 s |
+| Auditoría a ciegas, mismo proveedor | Sonnet | 16 de 16 | 35 de 36 | 335 s |
+| Auditoría a ciegas, otro proveedor | GPT-6.2 Sol | 16 de 16 | 36 de 36 | 241 s |
+
+**Con estos textos no hay una diferencia que justifique el contraste.** Un error entre 36 puede ser azar, y los dos modelos tampoco son equivalentes. Las dos auditorías a ciegas dejaron el texto sin errores como estaba; el repaso le puso dos reparos menores.
+
+La comparación favorece al repaso: se hizo en una sesión nueva, sin el razonamiento de quien escribió el texto, que es justo lo que puede ocultar un error a su autor. Además son textos de menos de una página, y tanto los errores como los patrones que los cuentan los preparó un modelo de Claude. Falta medirlo con trabajos largos y con errores que nadie haya colocado.
+
+La medición cambió el diseño. La primera versión descartaba los hallazgos cuya cita no aparecía literal en el texto, y así perdió siete aciertos: cuatro del repaso y tres de la auditoría de Claude. Ahora solo avisa.
+
+`python3 medicion/medir_contraste.py casos_dificiles 2 salida.json` repite la segunda tanda y gasta 18 llamadas. Con `0` en vez de `2` vuelve a contar unas respuestas ya guardadas, sin gastar.

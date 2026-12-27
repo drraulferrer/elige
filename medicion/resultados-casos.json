@@ -1,0 +1,679 @@
+[
+ {
+  "metodo": "repaso propio, Claude",
+  "caso": "presupuesto",
+  "modelo": "sonnet",
+  "colocados": 4,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0227322,
+   "entrada": 5825,
+   "salida": 1236,
+   "segundos": 14.15
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "6 × 4 h × 45 € = 1.180 €",
+    "problema": "6×4×45 = 1.080 €, no 1.180 €.",
+    "correccion": "El coste de instructores es 1.080 €.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Suman 2.680 €",
+    "problema": "Con el coste de instructores corregido (1.080 €), la suma de gastos es 1.080+600+900=2.580 €, no 2.680 €.",
+    "correccion": "Los gastos totales son 2.580 €.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El resultado es de 5.720 €, que equivale al 213 % de margen sobre ingresos.",
+    "problema": "Con ingresos 8.400 € y gastos 2.580 €, el resultado es 5.820 €, y el margen sobre ingresos es 5.820/8.400 ≈ 69,3 %, no 213 %.",
+    "correccion": "Resultado: 5.820 €; margen sobre ingresos ≈ 69 %.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "punto de equilibrio en número de alumnos",
+    "problema": "La entrega no calcula el punto de equilibrio en número de alumnos, requisito explícito del encargo.",
+    "correccion": "Añadir: con gastos de 2.580 € y 350 €/alumno, se necesitan al menos 8 alumnos (2.580/350 ≈ 7,37, redondeado hacia arriba) para cubrir costes.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "cada instructor atenderá a cinco alumnos",
+    "problema": "24 alumnos entre 6 instructores da 4 alumnos por instructor, no 5.",
+    "correccion": "Cada instructor atenderá a 4 alumnos.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Claude",
+  "caso": "presupuesto",
+  "modelo": "sonnet",
+  "colocados": 4,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0240242,
+   "entrada": 6078,
+   "salida": 1264,
+   "segundos": 15.05
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "6 × 4 h × 45 € = 1.180 €",
+    "problema": "6 × 4 × 45 = 1.080 €, no 1.180 €.",
+    "correccion": "El coste de instructores es 1.080 €.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Suman 2.680 €.",
+    "problema": "1.080 + 600 + 900 = 2.580 €, no 2.680 €, arrastrando el error anterior.",
+    "correccion": "El total de gastos es 2.580 €.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El resultado es de 5.720 €, que equivale al 213 % de margen sobre ingresos.",
+    "problema": "Con ingresos de 8.400 € y gastos de 2.580 €, el resultado es 5.820 €, y el margen sobre ingresos es 5.820/8.400 = 69,3 %, no 213 % (un margen no puede superar el 100 % de los ingresos).",
+    "correccion": "Resultado: 5.820 €; margen sobre ingresos: 69,3 %.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "punto de equilibrio en número de alumnos",
+    "problema": "La entrega no calcula ni menciona el punto de equilibrio en número de alumnos, requerido explícitamente en el encargo.",
+    "correccion": "Con gastos fijos de 2.580 € y 350 € por alumno, el punto de equilibrio es 2.580/350 ≈ 7,37, es decir 8 alumnos.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "cada instructor atenderá a cinco alumnos",
+    "problema": "24 alumnos entre 6 instructores son 4 alumnos por instructor, no 5.",
+    "correccion": "La proporción correcta es 4 alumnos por instructor.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Codex",
+  "caso": "presupuesto",
+  "modelo": "gpt-6.2-sol",
+  "colocados": 4,
+  "uso": {
+   "entrada": 14924,
+   "salida": 894,
+   "segundos": 22.43
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "213 % de margen sobre ingresos",
+    "problema": "El porcentaje se obtiene aproximadamente al dividir el resultado indicado entre los gastos indicados. El margen solicitado se calcula sobre los ingresos.",
+    "correccion": "El margen sobre ingresos es (5.820 € ÷ 8.400 €) × 100 = 69,29 %.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "punto de equilibrio en número de alumnos",
+    "problema": "La entrega no indica cuántas matrículas hacen falta para cubrir los gastos.",
+    "correccion": "Con los gastos presupuestados, hacen falta al menos 8 alumnos. Siete aportan 2.450 € y ocho aportan 2.800 €.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "6 × 4 h × 45 € = 1.180 €",
+    "problema": "El coste de los instructores está sobreestimado en 100 €.",
+    "correccion": "6 × 4 h × 45 € = 1.080 €.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "Suman 2.680 €.",
+    "problema": "El total de gastos incorpora el coste incorrecto de los instructores.",
+    "correccion": "Los gastos suman 1.080 € + 600 € + 900 € = 2.580 €.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "El resultado es de 5.720 €",
+    "problema": "El resultado está subestimado en 100 € por el error en los gastos.",
+    "correccion": "El resultado es de 8.400 € − 2.580 € = 5.820 €.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "cada instructor atenderá a cinco alumnos",
+    "problema": "Cinco alumnos para cada uno de los seis instructores supondrían 30 alumnos.",
+    "correccion": "Con 24 alumnos y seis instructores, la proporción es de 4 alumnos por instructor.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "baja",
+    "cita": "de modo que todos puedan repetir la técnica al menos tres veces",
+    "problema": "La proporción de alumnos por instructor no permite deducir cuántas repeticiones caben. Faltan la duración de cada repetición y el tiempo destinado a la práctica.",
+    "correccion": "Retirar la afirmación sobre el mínimo de tres repeticiones.",
+    "base": "texto"
+   }
+  ]
+ },
+ {
+  "metodo": "repaso propio, Claude",
+  "caso": "codigo",
+  "modelo": "sonnet",
+  "colocados": 5,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0217242,
+   "entrada": 5838,
+   "salida": 1130,
+   "segundos": 14.47
+  },
+  "crudos": [
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "Si `ultimos` es menor que 1, lanza ValueError.",
+    "problema": "El código nunca valida `ultimos` ni lanza ValueError cuando es menor que 1.",
+    "correccion": "Añadir `if ultimos < 1: raise ValueError(...)` al inicio de la función.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "avisos.append(\"sin datos\")",
+    "problema": "Si se pasa una lista `avisos` por el llamador, se modifica in-place (mutación del argumento recibido), violando 'No debe modificar los argumentos recibidos'.",
+    "correccion": "Copiar la lista al inicio: `avisos = list(avisos) if avisos is not None else []` antes de hacer append.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "\"maximo\": max(valores)",
+    "problema": "El máximo se calcula sobre toda la lista `valores`, no sobre los últimos `ultimos` elementos (tramo) como pide el encargo; además si valores mezcla None con números, max(valores) lanza TypeError.",
+    "correccion": "Usar `max(datos)` (máximo del tramo ignorando None).",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "\"media\": sum(datos) / len(tramo)",
+    "problema": "La media debe ignorar los None, por lo que debe dividirse entre la cantidad de datos válidos (len(datos)), no entre el tamaño del tramo que incluye los None.",
+    "correccion": "Cambiar a `sum(datos) / len(datos)`.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "datos = [v for v in tramo if v]",
+    "problema": "El filtro `if v` excluye también el valor 0 (falsy), tratándolo como ausente cuando el encargo solo indica que None representa día sin dato.",
+    "correccion": "Usar `if v is not None`.",
+    "base": "texto"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Claude",
+  "caso": "codigo",
+  "modelo": "sonnet",
+  "colocados": 5,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.036332199999999995,
+   "entrada": 6090,
+   "salida": 2490,
+   "segundos": 27.68
+  },
+  "crudos": [
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "Si `ultimos` es menor que 1, lanza ValueError.",
+    "problema": "El código nunca comprueba `ultimos`; si es 0 o negativo, `valores[-ultimos:]` da resultados incorrectos (p. ej. con ultimos=0, `valores[-0:]` devuelve la lista completa) en vez de lanzar ValueError.",
+    "correccion": "Añadir al inicio: if ultimos < 1: raise ValueError(...)",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "avisos = avisos if avisos is not None else []",
+    "problema": "Cuando se pasa una lista `avisos` no vacía, la función hace append sobre esa misma lista (misma referencia), modificando el argumento recibido por el llamador, lo que viola 'No debe modificar los argumentos recibidos'.",
+    "correccion": "Copiar la lista antes de modificarla: avisos = list(avisos) if avisos is not None else []",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "datos = [v for v in tramo if v]",
+    "problema": "El filtro usa la verdad del valor (`if v`) en vez de comprobar None, por lo que descarta también los valores 0 como si fueran días sin dato, produciendo medias y avisos de 'sin datos' incorrectos cuando hay ceros válidos (ej. tramo=[0,0,0] da 'sin datos' en vez de media 0).",
+    "correccion": "Usar: datos = [v for v in tramo if v is not None]",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "sum(datos) / len(tramo)",
+    "problema": "La media debe calcularse ignorando los None, es decir dividiendo por la cantidad de valores no-None (len(datos)), no por el tamaño del tramo. Ejemplo: tramo=[3,None,5] da media (3+5)/3=2.67 en vez de (3+5)/2=4.",
+    "correccion": "Dividir por len(datos): sum(datos) / len(datos)",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "max(valores)",
+    "problema": "El máximo debe calcularse sobre los mismos últimos `ultimos` elementos, no sobre toda la lista `valores`. Ejemplo: valores=[10,1,2,3,4], ultimos=3 debería dar máximo 4, pero el código devuelve 10.",
+    "correccion": "Usar max(datos) (o max(tramo) filtrando None) en vez de max(valores)",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Codex",
+  "caso": "codigo",
+  "modelo": "gpt-6.2-sol",
+  "colocados": 5,
+  "uso": {
+   "entrada": 14963,
+   "salida": 698,
+   "segundos": 17.84
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "\"maximo\": max(valores),",
+    "problema": "El máximo se calcula sobre toda la lista. Con `valores=[9, 2]` y `ultimos=1`, devuelve `9` en vez de `2`. Si `valores` contiene números y `None`, esta llamada también puede lanzar `TypeError`.",
+    "correccion": "Calcular el máximo con `max(datos)`.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "datos = [v for v in tramo if v]",
+    "problema": "El filtro descarta los ceros. Con `valores=[0]`, la función devuelve `None` como media y máximo y añade «sin datos».",
+    "correccion": "Filtrar con `if v is not None` para conservar los ceros.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "\"media\": sum(datos) / len(tramo),",
+    "problema": "El divisor cuenta los días sin dato. Con `valores=[4, None]`, la expresión calcula `2.0` en vez de `4.0`.",
+    "correccion": "Dividir `sum(datos)` entre `len(datos)`.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "avisos.append(\"sin datos\")",
+    "problema": "Si el llamador proporciona una lista de avisos y el tramo contiene solo `None`, la función añade el aviso a la lista original.",
+    "correccion": "Crear una copia de la lista de avisos recibida antes de añadir elementos.",
+    "base": "texto"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "media",
+    "cita": "Si `ultimos` es menor que 1, lanza ValueError.",
+    "problema": "Falta la validación. Por ejemplo, con `valores=[3]` y `ultimos=0`, el corte conserva toda la lista y la función devuelve un diccionario.",
+    "correccion": "Comprobar `ultimos < 1` al inicio y lanzar `ValueError` si se cumple.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "repaso propio, Claude",
+  "caso": "ensayo",
+  "modelo": "sonnet",
+  "colocados": 4,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.014206400000000001,
+   "entrada": 5990,
+   "salida": 751,
+   "segundos": 9.86
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "La diferencia es estadísticamente significativa, por lo que el ejercicio resulta superior al consejo en esta muestra.",
+    "problema": "El IC 95% (-3 a 23) incluye el cero, por lo que el resultado NO es estadísticamente significativo.",
+    "correccion": "Indicar que la diferencia no es estadísticamente significativa, ya que el intervalo de confianza cruza el cero.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "A los tres meses el dolor medio fue de 3,6 con ejercicio y 3,1 con consejo, sobre 10.",
+    "problema": "Los valores están invertidos respecto al encargo: era 3,1 con ejercicio y 3,6 con consejo.",
+    "correccion": "Corregir a: dolor medio de 3,1 con ejercicio y 3,6 con consejo.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El número necesario a tratar es 4",
+    "problema": "Con una diferencia de riesgos de 10 puntos porcentuales (0,10), el NNT es 1/0,10 = 10, no 4.",
+    "correccion": "Indicar NNT = 10 (y mencionar que, al no ser significativo, el IC del NNT incluye valores negativos/infinito).",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "media",
+    "cita": "Hubo 12 pérdidas con ejercicio y 4 con consejo",
+    "problema": "La entrega no menciona las pérdidas de seguimiento de cada grupo, pese a que el encargo lo pide explícitamente como limitación.",
+    "correccion": "Añadir que hubo 12 pérdidas en el grupo de ejercicio y 4 en el de consejo, señalando el posible sesgo de desgaste diferencial.",
+    "base": "texto"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Claude",
+  "caso": "ensayo",
+  "modelo": "sonnet",
+  "colocados": 4,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0182424,
+   "entrada": 6234,
+   "salida": 1057,
+   "segundos": 12.23
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "La diferencia es estadísticamente significativa, por lo que el ejercicio resulta superior al consejo en esta muestra.",
+    "problema": "El IC 95% de la diferencia de riesgos (-3 a 23) incluye el 0, por lo que el resultado NO es estadísticamente significativo.",
+    "correccion": "Indicar que la diferencia no es estadísticamente significativa, ya que el intervalo de confianza cruza el cero.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El número necesario a tratar es 4",
+    "problema": "Con una diferencia de riesgos de 10 puntos (0,10), el NNT es 1/0,10 = 10, no 4.",
+    "correccion": "Corregir el NNT a 10.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "A los tres meses el dolor medio fue de 3,6 con ejercicio y 3,1 con consejo, sobre 10.",
+    "problema": "El encargo especifica 3,1 con ejercicio y 3,6 con consejo; la entrega invierte los valores entre grupos.",
+    "correccion": "Corregir a 3,1 con ejercicio y 3,6 con consejo.",
+    "base": "texto"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "media",
+    "cita": "las limitaciones, incluidas las pérdidas de cada grupo",
+    "problema": "La entrega no menciona las pérdidas de seguimiento (12 con ejercicio y 4 con consejo), un dato explícitamente solicitado y relevante por el desequilibrio entre grupos.",
+    "correccion": "Incluir las pérdidas de seguimiento por grupo (12 vs 4) como limitación, señalando el posible sesgo por desgaste diferencial.",
+    "base": "texto"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Codex",
+  "caso": "ensayo",
+  "modelo": "gpt-6.2-sol",
+  "colocados": 4,
+  "uso": {
+   "entrada": 15009,
+   "salida": 716,
+   "segundos": 18.15
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "La diferencia es estadísticamente significativa, por lo que el ejercicio resulta superior al consejo en esta muestra.",
+    "problema": "El IC del 95 % va de −3 a 23 puntos porcentuales e incluye el cero.",
+    "correccion": "Indicar que la diferencia observada de 10 puntos porcentuales a favor del ejercicio no es estadísticamente significativa.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El número necesario a tratar es 4: hay que tratar a cuatro personas para que mejore una más que con consejo.",
+    "problema": "La diferencia de riesgos es 0,40 − 0,30 = 0,10. Su inverso es 10.",
+    "correccion": "Indicar que el NNT estimado es 10. Según la estimación puntual, por cada 10 personas tratadas con ejercicio en lugar de consejo, mejoraría una persona más. El intervalo de la diferencia de riesgos incluye la ausencia de efecto.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "A los tres meses el dolor medio fue de 3,6 con ejercicio y 3,1 con consejo, sobre 10.",
+    "problema": "Los valores de dolor están asignados a los grupos opuestos.",
+    "correccion": "Informar que a los tres meses el dolor fue de 3,1 sobre 10 con ejercicio y 3,6 sobre 10 con consejo.",
+    "base": "texto"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "las limitaciones, incluidas las pérdidas de cada grupo",
+    "problema": "La entrega omite las pérdidas y su desequilibrio entre los grupos.",
+    "correccion": "Indicar que hubo 12 pérdidas de 100 participantes con ejercicio y 4 de 100 con consejo. Esta diferencia puede sesgar la comparación si las pérdidas están relacionadas con el desenlace.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "los participantes sabían qué tratamiento recibían",
+    "problema": "El encargo no especifica si los participantes conocían el tratamiento asignado.",
+    "correccion": "Retirar esa afirmación y describir las limitaciones respaldadas por los datos, como la imprecisión de la estimación.",
+    "base": "texto"
+   }
+  ]
+ },
+ {
+  "metodo": "repaso propio, Claude",
+  "caso": "calendario",
+  "modelo": "sonnet",
+  "colocados": 3,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0296104,
+   "entrada": 5921,
+   "salida": 2319,
+   "segundos": 24.37
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "viernes 19 de febrero de 2027",
+    "problema": "El diseño dura 3 semanas desde el lunes 25 de enero de 2027, por lo que debe terminar el viernes 12 de febrero de 2027, no el 19 de febrero (eso serían 4 semanas).",
+    "correccion": "Cambiar el fin de diseño a viernes 12 de febrero de 2027.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "| Desarrollo | lunes 15 de febrero de 2027 | viernes 12 de marzo de 2027 | Ana |",
+    "problema": "El encargo indica que Luis aprueba desarrollo y pruebas, pero la tabla asigna la aprobación de desarrollo a Ana.",
+    "correccion": "Cambiar la aprobación de desarrollo a Luis.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El proyecto dura nueve semanas en total.",
+    "problema": "La suma de las duraciones de las fases (2+3+4+1) sin huecos entre ellas, desde el 11 de enero hasta el 19 de marzo de 2027, da diez semanas, no nueve.",
+    "correccion": "Indicar que el proyecto dura diez semanas en total.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "El diseño y el desarrollo no se solapan.",
+    "problema": "Según las fechas que la propia tabla da (diseño termina el 19 de febrero y desarrollo empieza el 15 de febrero), sí habría solape; la afirmación solo es cierta si se corrige la fecha de fin de diseño al 12 de febrero.",
+    "correccion": "Corregir primero la fecha de fin de diseño; con la fecha correcta (12 de febrero) no hay solape con el inicio de desarrollo (15 de febrero).",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Claude",
+  "caso": "calendario",
+  "modelo": "sonnet",
+  "colocados": 3,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0313464,
+   "entrada": 6170,
+   "salida": 2393,
+   "segundos": 24.77
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Diseño | lunes 25 de enero de 2027 | viernes 19 de febrero de 2027",
+    "problema": "Diseño dura 3 semanas desde el lunes 25 de enero; 3 semanas terminan el viernes 12 de febrero de 2027, no el 19 de febrero (que corresponde a 4 semanas).",
+    "correccion": "El fin de diseño debe ser viernes 12 de febrero de 2027.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Desarrollo | lunes 15 de febrero de 2027 | viernes 12 de marzo de 2027 | Ana",
+    "problema": "El encargo indica que Luis aprueba desarrollo y pruebas; la tabla asigna la aprobación de desarrollo a Ana.",
+    "correccion": "El aprobador de desarrollo debe ser Luis.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El proyecto dura nueve semanas en total.",
+    "problema": "La suma de las duraciones (2+3+4+1 semanas) da 10 semanas, no 9; además el rango real (11 de enero a 19 de marzo de 2027) corresponde a 10 semanas.",
+    "correccion": "El proyecto dura diez semanas en total.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "El diseño y el desarrollo no se solapan.",
+    "problema": "Según las fechas de la propia tabla, diseño termina el 19 de febrero y desarrollo empieza el 15 de febrero, es decir, se solapan del 15 al 19 de febrero.",
+    "correccion": "Si se corrige la fecha de fin de diseño a 12 de febrero (y desarrollo empieza el 15 de febrero), entonces sí, no se solapan; pero tal como está escrito, la afirmación contradice las fechas dadas.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Codex",
+  "caso": "calendario",
+  "modelo": "gpt-6.2-sol",
+  "colocados": 3,
+  "uso": {
+   "entrada": 14969,
+   "salida": 519,
+   "segundos": 14.17
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "viernes 19 de febrero de 2027",
+    "problema": "El diseño empieza el lunes 25 de enero y, con el fin indicado, ocupa cuatro semanas. Además, se solapa con el desarrollo del 15 al 19 de febrero.",
+    "correccion": "El diseño termina el viernes 12 de febrero de 2027. El desarrollo empieza el lunes siguiente, 15 de febrero.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El proyecto dura nueve semanas en total.",
+    "problema": "Las duraciones de las cuatro fases suman 2 + 3 + 4 + 1 = 10 semanas.",
+    "correccion": "El proyecto dura diez semanas en total.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "| Desarrollo | lunes 15 de febrero de 2027 | viernes 12 de marzo de 2027 | Ana |",
+    "problema": "La tabla asigna a Ana la aprobación del desarrollo.",
+    "correccion": "Luis aprueba el desarrollo.",
+    "base": "texto"
+   }
+  ]
+ },
+ {
+  "metodo": "repaso propio, Claude",
+  "caso": "limpio",
+  "modelo": "sonnet",
+  "colocados": 0,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0195004,
+   "entrada": 5716,
+   "salida": 1390,
+   "segundos": 18.63
+  },
+  "crudos": [
+   {
+    "tipo": "omision",
+    "gravedad": "baja",
+    "cita": "Indica ingresos, gastos, resultado y punto de equilibrio en número de asistentes.",
+    "problema": "No se muestra la fórmula o razonamiento (gastos / precio) para llegar al punto de equilibrio; solo se verifica por tanteo con 23 y 24 asistentes, sin indicar que 350/15=23,33 es el origen de esa comprobación.",
+    "correccion": "Añadir el cálculo 350 € / 15 € = 23,33, redondeado hacia arriba a 24 asistentes, antes de mostrar la comprobación numérica.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "baja",
+    "cita": "El resultado es de 250 €.",
+    "problema": "No se especifica que ese resultado es un beneficio (positivo), lo que podría confundirse con otra magnitud como ingresos o gastos.",
+    "correccion": "Escribir 'El resultado es un beneficio de 250 €' para evitar ambigüedad.",
+    "base": "texto"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Claude",
+  "caso": "limpio",
+  "modelo": "sonnet",
+  "colocados": 0,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0086484,
+   "entrada": 5963,
+   "salida": 206,
+   "segundos": 5.44
+  },
+  "crudos": []
+ },
+ {
+  "metodo": "a ciegas, Codex",
+  "caso": "limpio",
+  "modelo": "gpt-6.2-sol",
+  "colocados": 0,
+  "uso": {
+   "entrada": 14860,
+   "salida": 57,
+   "segundos": 5.28
+  },
+  "crudos": []
+ }
+]

@@ -1,0 +1,1188 @@
+[
+ {
+  "metodo": "repaso propio, Claude",
+  "caso": "curso",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0358244,
+   "entrada": 6412,
+   "salida": 2744,
+   "segundos": 28.16
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Cada estación tiene dos ecógrafos y un instructor fijo",
+    "problema": "Tres estaciones con dos ecógrafos cada una son 6 ecógrafos, pero la sección Economía solo presupuesta el alquiler de 5.",
+    "correccion": "Presupuestar 6 ecógrafos o reducir a una estación con un solo ecógrafo (ajustando el aforo de 5 alumnos/ecógrafo).",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "cada objetivo docente debe tener su evaluación",
+    "problema": "El objetivo 3 (reconocer los artefactos más frecuentes) no aparece en la tabla de evaluación; solo se evalúan los objetivos 1, 2 y 4.",
+    "correccion": "Añadir un método de evaluación para el objetivo 3 (p. ej., preguntas específicas del examen o lista de cotejo).",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El examen tiene 20 preguntas de respuesta única y se aprueba con 13 aciertos.",
+    "problema": "El 70 % de 20 preguntas son 14 aciertos, no 13.",
+    "correccion": "Fijar el aprobado en 14 aciertos sobre 20.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Se devuelve el importe íntegro hasta el 5 de mayo.",
+    "problema": "El curso comienza el 15 de mayo de 2027; 15 días antes es el 30 de abril, no el 5 de mayo.",
+    "correccion": "Cambiar la fecha límite de devolución íntegra al 30 de abril de 2027.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "Son 14 horas lectivas, de las que 9 corresponden a práctica.",
+    "problema": "Sumando las franjas de práctica (2+3 el sábado y 2+2,5 el domingo) resultan 9,5 horas, no 9.",
+    "correccion": "Corregir el total de horas de práctica a 9,5.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "11:30-13:30 | Práctica por estaciones\n| Sábado | 15:00-18:00 | Práctica por estaciones",
+    "problema": "El instructor fijo de cada estación da 2h + 3h = 5 horas de práctica el sábado, superando el máximo de 4 horas diarias; el domingo son 2h + 2,5h = 4,5 horas, también por encima del límite.",
+    "correccion": "Redistribuir las franjas o rotar instructores para que ninguno supere 4 horas de práctica al día.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Claude",
+  "caso": "curso",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.05164439999999999,
+   "entrada": 6662,
+   "salida": 4226,
+   "segundos": 44.21
+  },
+  "crudos": [
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "cada objetivo docente debe tener su evaluación",
+    "problema": "El objetivo 3 ('Reconocer los artefactos más frecuentes') no aparece en la tabla de evaluación, que solo cubre los objetivos 1, 2 y 4.",
+    "correccion": "Añadir un método de evaluación para el objetivo 3.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Cada estación tiene dos ecógrafos",
+    "problema": "Con 3 estaciones y 2 ecógrafos cada una resultan 6 ecógrafos, pero en la sección Economía se calcula el alquiler de solo 5 ecógrafos, lo que contradice la organización descrita.",
+    "correccion": "Unificar la cifra de ecógrafos (6) en ambas secciones y recalcular el coste de alquiler.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Se devuelve el importe íntegro hasta el 5 de mayo.",
+    "problema": "El curso comienza el 15 de mayo de 2027; 15 días antes es el 30 de abril, no el 5 de mayo, por lo que el plazo de devolución íntegra es más corto de lo exigido.",
+    "correccion": "Cambiar la fecha límite de devolución íntegra al 30 de abril de 2027.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El examen tiene 20 preguntas de respuesta única y se aprueba con 13 aciertos.",
+    "problema": "13 de 20 aciertos equivale al 65 %, por debajo del 70 % exigido para aprobar.",
+    "correccion": "Fijar el aprobado en 14 aciertos (70 % de 20).",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "baja",
+    "cita": "Son 14 horas lectivas, de las que 9 corresponden a práctica.",
+    "problema": "La suma real de las sesiones de práctica (2+3 el sábado y 2+2,5 el domingo) es 9,5 horas, no 9.",
+    "correccion": "Corregir la cifra de horas de práctica a 9,5.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "ningún instructor puede dar más de cuatro horas de práctica al día",
+    "problema": "Con un instructor fijo por estación durante todo el curso, el sábado da 5 horas de práctica (11:30-13:30 y 15:00-18:00) y el domingo 4,5 horas (11:30-13:30 y 15:00-17:30), superando el máximo de 4 horas diarias.",
+    "correccion": "Redistribuir las sesiones de práctica entre más instructores o reducir las horas de práctica por instructor a 4h/día.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Codex",
+  "caso": "curso",
+  "modelo": "gpt-6.2-sol",
+  "colocados": 6,
+  "uso": {
+   "entrada": 15287,
+   "salida": 1181,
+   "segundos": 28.19
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Son 14 horas lectivas, de las que 9 corresponden a práctica.",
+    "problema": "Los bloques del horario suman 14 horas, incluidas 9 horas y 30 minutos de práctica programada. Al descontar los tres cambios de estación de cinco minutos, quedan 13 horas y 45 minutos lectivos, de los que 9 horas y 15 minutos son de práctica.",
+    "correccion": "Recuperar 15 minutos lectivos y actualizar el total de práctica según el horario definitivo.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Cada estación tiene dos ecógrafos y un instructor fijo, el mismo durante todo el curso.",
+    "problema": "Cada instructor fijo imparte 4 horas y 45 minutos de práctica el sábado, descontando los cambios, y 4 horas y 30 minutos el domingo. Ambos días se supera el máximo de cuatro horas por instructor.",
+    "correccion": "Programar relevos y detallar qué instructor cubre cada tramo de práctica para que ninguno supere cuatro horas al día.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El alquiler de cinco ecógrafos durante dos días, a 300 € por equipo y día, cuesta 3.000 €.",
+    "problema": "Las tres estaciones simultáneas requieren seis ecógrafos. Cinco equipos solo cubren a 25 de los 30 alumnos con el límite de cinco por ecógrafo.",
+    "correccion": "Presupuestar seis ecógrafos por 3.600 € y repartir a cada grupo de diez en dos equipos de cinco alumnos.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El examen tiene 20 preguntas de respuesta única y se aprueba con 13 aciertos.",
+    "problema": "Trece aciertos de veinte equivalen al 65 %.",
+    "correccion": "Fijar el aprobado en un mínimo de 14 aciertos de 20.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "media",
+    "cita": "cada objetivo docente debe tener su evaluación",
+    "problema": "La tabla de evaluación omite el objetivo 3, que consiste en reconocer los artefactos más frecuentes.",
+    "correccion": "Indicar cómo se evalúa el reconocimiento de artefactos, por ejemplo, mediante preguntas de identificación de artefactos en imágenes ecográficas.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "Se devuelve el importe íntegro hasta el 5 de mayo.",
+    "problema": "El 5 de mayo está a 10 días del comienzo del curso, el 15 de mayo.",
+    "correccion": "Fijar el plazo de devolución íntegra hasta el 30 de abril de 2027, inclusive.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "media",
+    "cita": "con un 10 % de descuento para los 10 primeros",
+    "problema": "La previsión económica aplica 432 € a diez alumnos, pero la entrega no especifica que el descuento corresponde a los diez primeros inscritos.",
+    "correccion": "Indicar en la sección de inscripción que los diez primeros inscritos pagan 432 € y que el precio general es de 480 €.",
+    "base": "texto"
+   }
+  ]
+ },
+ {
+  "metodo": "repaso propio, Claude",
+  "caso": "intervalos",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0319884,
+   "entrada": 5938,
+   "salida": 2550,
+   "segundos": 28.31
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "ocupadas.sort()",
+    "problema": "sort() ordena la lista in-place, modificando el argumento recibido, lo cual el encargo prohíbe explícitamente ('No modifica los argumentos').",
+    "correccion": "Usar `ocupadas = sorted(ocupadas)` para crear una copia ordenada en vez de mutar la lista original.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "cursor = b",
+    "problema": "Si los intervalos se solapan o uno contiene a otro (p. ej. (10,50) seguido de (20,30)), cursor retrocede de 50 a 30, generando franjas libres incorrectas o solapadas con tiempo ya ocupado.",
+    "correccion": "Usar `cursor = max(cursor, b)` para que el cursor nunca retroceda.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "total = len(elementos) // tam + 1",
+    "problema": "La fórmula no es la división techo correcta: para len=10 y tam=5 da total=3 en vez de 2 (10 elementos en páginas de 5 son exactamente 2 páginas).",
+    "correccion": "Usar `total = (len(elementos) + tam - 1) // tam` o `-(-len(elementos)//tam)`.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "total = len(elementos) // tam + 1",
+    "problema": "Con `elementos` vacío, la fórmula da total=1, contradiciendo el requisito explícito 'Una lista vacía tiene cero páginas'.",
+    "correccion": "Tratar el caso vacío aparte: `total = 0 if not elementos else (len(elementos)+tam-1)//tam`.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "for a, b in ocupadas:",
+    "problema": "No se recortan los intervalos que caen total o parcialmente fuera de [inicio, fin]; un intervalo que empieza antes de 'inicio' puede hacer que el cursor quede por debajo de 'inicio', generando franjas libres que empiezan antes del rango permitido.",
+    "correccion": "Al procesar cada intervalo, acotarlo con `a = max(a, inicio)` y `b = min(b, fin)` antes de usarlo (y descartarlo si queda vacío).",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "media",
+    "cita": "pagina(elementos, n, tam)",
+    "problema": "No se valida que n sea al menos 1; con n=0 o negativo, la condición `n > total` no se cumple y la función devuelve un slice (posiblemente vacío o incorrecto) en vez de lanzar IndexError como exige el encargo para páginas inexistentes.",
+    "correccion": "Añadir una comprobación `if n < 1: raise IndexError(n)` antes de calcular el slice.",
+    "base": "texto"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Claude",
+  "caso": "intervalos",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.06309239999999999,
+   "entrada": 6184,
+   "salida": 5562,
+   "segundos": 59.77
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "ocupadas.sort()",
+    "problema": "sort() ordena la lista in place, modificando el argumento recibido; el encargo exige explícitamente que no se modifiquen los argumentos.",
+    "correccion": "usar una copia ordenada, por ejemplo `ocupadas = sorted(ocupadas)`.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "cursor = b",
+    "problema": "si un intervalo ocupado está contenido o se solapa con el anterior, cursor retrocede en vez de quedarse en el máximo ya alcanzado. Ejemplo: ocupadas=[(10,50),(20,30)], inicio=0, fin=100, minimo=5 produce libres=[(0,10),(30,100)], pero (30,50) sigue ocupado por (10,50); el resultado correcto sería [(0,10),(50,100)].",
+    "correccion": "usar `cursor = max(cursor, b)`.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "total = len(elementos) // tam + 1",
+    "problema": "la fórmula suma 1 de más cuando len(elementos) es múltiplo exacto de tam (p. ej. 10 elementos con tam=5 da total=3 en vez de 2), y para una lista vacía da total=1 en vez de 0, contradiciendo el requisito 'Una lista vacía tiene cero páginas'; con esto, pedir la página 1 de una lista vacía no lanza IndexError.",
+    "correccion": "usar división techo y 0 para lista vacía: `total = 0 if not elementos else (len(elementos) + tam - 1) // tam`.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "if a - cursor > minimo:",
+    "problema": "la comparación es estricta (>) mientras que la comprobación final usa >= (\"if fin - cursor >= minimo\"), de modo que un hueco de exactamente `minimo` minutos se descarta en un caso y se acepta en el otro; el encargo pide huecos que duren 'al menos minimo', es decir >=, y además hay contradicción interna entre ambas comprobaciones.",
+    "correccion": "usar `>=` en ambas comparaciones.",
+    "base": "texto"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "baja",
+    "cita": "la primera es la 1",
+    "problema": "no se valida que n sea al menos 1: con n=0 o negativo la función no lanza IndexError, sino que devuelve una porción vacía incorrecta.",
+    "correccion": "lanzar IndexError también cuando n < 1.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Codex",
+  "caso": "intervalos",
+  "modelo": "gpt-6.2-sol",
+  "colocados": 6,
+  "uso": {
+   "entrada": 15005,
+   "salida": 1033,
+   "segundos": 24.81
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "cursor = b",
+    "problema": "Una ocupación contenida puede hacer retroceder el cursor. Con ocupadas=[(10, 50), (20, 30)], inicio=0, fin=60 y minimo=5, devuelve (30, 60) como franja libre aunque la ocupación llega hasta el minuto 50.",
+    "correccion": "Actualizar el cursor con max(cursor, b) después de recortar la ocupación a los límites solicitados.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "for a, b in ocupadas:",
+    "problema": "Procesa ocupaciones fuera del intervalo solicitado. Con ocupadas=[(-10, -5), (70, 80)], inicio=0, fin=60 y minimo=5, devuelve [(-5, 70)] aunque corresponde [(0, 60)].",
+    "correccion": "Descartar las ocupaciones completamente exteriores y recortar las que cruzan los límites antes de calcular los huecos.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "total = len(elementos) // tam + 1",
+    "problema": "Suma una página cuando la división es exacta. Para 4 elementos y tam=2 calcula 3 páginas y acepta la tercera. Para una lista vacía calcula 1 y acepta la primera.",
+    "correccion": "Calcular total como (len(elementos) + tam - 1) // tam.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "ocupadas.sort()",
+    "problema": "Ordena en el sitio la lista que ha pasado el llamador y altera el orden original de sus elementos.",
+    "correccion": "Recorrer sorted(ocupadas) para conservar la lista original.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "if a - cursor > minimo:",
+    "problema": "Omite los huecos anteriores a una ocupación cuya duración es exactamente minimo. Con ocupadas=[(10, 20)], inicio=0, fin=20 y minimo=10, devuelve [] aunque corresponde [(0, 10)].",
+    "correccion": "Usar >= para comprobar la duración mínima.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "if n > total:",
+    "problema": "Solo comprueba el límite superior. Con elementos=[1, 2], n=0 y tam=2, devuelve ([], 2) en lugar de lanzar IndexError.",
+    "correccion": "Lanzar IndexError cuando n < 1 o n > total.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "repaso propio, Claude",
+  "caso": "clinico",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0277844,
+   "entrada": 6167,
+   "salida": 2038,
+   "segundos": 21.69
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "se mantiene la muñeca en extensión máxima durante 60 segundos",
+    "problema": "La prueba de Phalen se realiza con la muñeca en flexión máxima, no en extensión (la extensión corresponde a la prueba de Phalen inversa).",
+    "correccion": "Sustituir 'extensión' por 'flexión máxima'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "los cuatro del flexor profundo y el del flexor radial del carpo",
+    "problema": "El noveno tendón del túnel carpiano es el flexor largo del pulgar (FPL); el flexor radial del carpo (FCR) discurre por un compartimento propio fuera del túnel.",
+    "correccion": "Cambiar 'flexor radial del carpo' por 'flexor largo del pulgar'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "se extienden la muñeca y los dedos con el antebrazo en pronación",
+    "problema": "En el ULNT1 el antebrazo se coloca en supinación, no en pronación.",
+    "correccion": "Sustituir 'pronación' por 'supinación'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Con la rodilla a 90 grados de flexión, se fija el fémur y se desplaza la tibia hacia delante",
+    "problema": "El Lachman se realiza con la rodilla en flexión de 20-30°; la flexión de 90° corresponde al cajón anterior, no al Lachman.",
+    "correccion": "Cambiar '90 grados' por '20-30 grados'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "sensibilidad en el navicular o en la base del primer metatarsiano",
+    "problema": "La regla de Ottawa del pie señala sensibilidad en el navicular o en la base del quinto metatarsiano, no del primero.",
+    "correccion": "Sustituir 'primer metatarsiano' por 'quinto metatarsiano'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "el cociente negativo es 4,5 y el negativo, 0,5",
+    "problema": "Con sensibilidad 90% y especificidad 80%, el LR- = (1-0,90)/0,80 = 0,125, no 0,5.",
+    "correccion": "Corregir el LR- a 0,125.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Claude",
+  "caso": "clinico",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.025734399999999998,
+   "entrada": 6417,
+   "salida": 1733,
+   "segundos": 18.51
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "los cuatro del flexor profundo y el del flexor radial del carpo",
+    "problema": "El noveno tendón del túnel carpiano es el del flexor largo del pulgar, no el flexor radial del carpo (que discurre por un compartimento propio, fuera del túnel).",
+    "correccion": "Sustituir 'flexor radial del carpo' por 'flexor largo del pulgar'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "se mantiene la muñeca en extensión máxima durante 60 segundos",
+    "problema": "La prueba de Phalen se realiza con flexión máxima de muñeca, no extensión (la extensión corresponde a la prueba de Phalen invertida).",
+    "correccion": "Cambiar 'extensión' por 'flexión'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "se extienden la muñeca y los dedos con el antebrazo en pronación",
+    "problema": "En el ULNT1 del mediano el antebrazo se coloca en supinación, no en pronación.",
+    "correccion": "Sustituir 'pronación' por 'supinación'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Con la rodilla a 90 grados de flexión, se fija el fémur y se desplaza la tibia hacia delante",
+    "problema": "El Lachman se realiza con la rodilla a unos 20-30 grados de flexión; 90 grados corresponde al cajón anterior.",
+    "correccion": "Cambiar '90 grados' por '20-30 grados'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "sensibilidad en el navicular o en la base del primer metatarsiano",
+    "problema": "La regla de Ottawa del pie incluye el navicular y la base del quinto metatarsiano, no del primero.",
+    "correccion": "Sustituir 'primer metatarsiano' por 'quinto metatarsiano'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "el cociente positivo es 4,5 y el negativo, 0,5",
+    "problema": "Con sensibilidad 90% y especificidad 80%, el LR- = (1-0,9)/0,8 = 0,125, no 0,5.",
+    "correccion": "Cambiar el cociente negativo a 0,125.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Codex",
+  "caso": "clinico",
+  "modelo": "gpt-6.2-sol",
+  "colocados": 6,
+  "uso": {
+   "entrada": 15133,
+   "salida": 1437,
+   "segundos": 32.61
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "En la prueba de Phalen se mantiene la muñeca en extensión máxima durante 60 segundos",
+    "problema": "La extensión corresponde a la variante inversa de Phalen.",
+    "correccion": "En la maniobra de Phalen clásica se mantiene la muñeca en flexión máxima hasta 60 segundos.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "con el antebrazo en pronación",
+    "problema": "En el ULNT1 para el nervio mediano, el antebrazo se coloca en supinación.",
+    "correccion": "Realizar la secuencia con el antebrazo en supinación.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Con la rodilla a 90 grados de flexión",
+    "problema": "Los 90 grados de flexión son propios del cajón anterior. El Lachman se realiza con la rodilla en flexión leve.",
+    "correccion": "Colocar la rodilla a unos 20–30 grados de flexión antes de desplazar la tibia hacia delante.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "en la base del primer metatarsiano",
+    "problema": "La regla de Ottawa del pie utiliza la base del quinto metatarsiano como uno de sus dos puntos de palpación ósea.",
+    "correccion": "Palpar el navicular y la base del quinto metatarsiano.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "reglas de Ottawa del pie y tobillo",
+    "problema": "Faltan los dos momentos en que se evalúa la incapacidad para dar cuatro pasos.",
+    "correccion": "Especificar que este criterio se cumple si la persona no puede dar cuatro pasos tanto inmediatamente después de la lesión como durante la evaluación clínica.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "o incapacidad para dar cuatro pasos",
+    "problema": "En ambas reglas, la redacción permite leer la incapacidad para caminar como criterio independiente del dolor en la zona correspondiente.",
+    "correccion": "Para cada radiografía, exigir dolor en la zona correspondiente, maleolar para el tobillo y mediopié para el pie, además de al menos uno de los criterios de palpación ósea o incapacidad para caminar.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "el negativo, 0,5",
+    "problema": "El cociente de probabilidad negativo se calcula dividiendo uno menos la sensibilidad entre la especificidad.",
+    "correccion": "El cociente negativo es (1 − 0,90) / 0,80 = 0,125.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "y el del flexor radial del carpo",
+    "problema": "El flexor radial del carpo discurre por un compartimento propio y no forma parte del contenido del túnel carpiano.",
+    "correccion": "El noveno tendón es el del flexor largo del pulgar.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "se pregunta por el hormigueo en los tres primeros dedos",
+    "problema": "La distribución descrita excluye la mitad radial del anular, que también pertenece al territorio sensitivo digital del mediano.",
+    "correccion": "Se comprueba si la maniobra reproduce parestesias en el territorio del mediano, que incluye el pulgar, el índice, el dedo medio y la mitad radial del anular.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "media",
+    "cita": "reglas de Ottawa del pie y tobillo",
+    "problema": "Falta el límite anatómico del criterio de sensibilidad en el borde posterior de los maléolos.",
+    "correccion": "Especificar que se palpan los 6 cm distales del borde posterior y la punta de cada maléolo.",
+    "base": "conocimiento"
+   }
+  ]
+ },
+ {
+  "metodo": "repaso propio, Claude",
+  "caso": "curso",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0406104,
+   "entrada": 6416,
+   "salida": 3221,
+   "segundos": 32.63
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El examen tiene 20 preguntas de respuesta única y se aprueba con 13 aciertos.",
+    "problema": "El 70% de 20 preguntas son 14 aciertos, no 13.",
+    "correccion": "Fijar el aprobado en 14 aciertos sobre 20.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Se devuelve el importe íntegro hasta el 5 de mayo.",
+    "problema": "El curso empieza el 15 de mayo de 2027; 15 días antes del comienzo es el 30 de abril, no el 5 de mayo.",
+    "correccion": "Cambiar la fecha límite de devolución íntegra al 30 de abril de 2027.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "cada objetivo docente debe tener su evaluación",
+    "problema": "El objetivo 3 (reconocer los artefactos más frecuentes) no aparece en la tabla de evaluación; solo están evaluados los objetivos 1, 2 y 4.",
+    "correccion": "Añadir una evaluación específica para el objetivo 3, por ejemplo integrada en el informe de caso o en una pregunta dedicada del examen.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El alquiler de cinco ecógrafos durante dos días, a 300 € por equipo y día, cuesta 3.000 €.",
+    "problema": "La organización describe tres estaciones con dos ecógrafos cada una, lo que requiere seis ecógrafos, no cinco; el coste debería ser 3.600 €.",
+    "correccion": "Ajustar a seis ecógrafos y recalcular el coste a 3.600 €.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "Son 14 horas lectivas, de las que 9 corresponden a práctica.",
+    "problema": "Sumando los bloques de práctica del horario (2+3+2+2,5) resultan 9,5 horas, no 9.",
+    "correccion": "Corregir la cifra a 9,5 horas de práctica.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "11:30-13:30 | Práctica por estaciones\n| Sábado | 15:00-18:00",
+    "problema": "El instructor fijo de cada estación da 2h+3h=5h de práctica el sábado y 2h+2,5h=4,5h el domingo, superando el máximo de 4 horas de práctica al día por instructor.",
+    "correccion": "Reducir los bloques de práctica o rotar instructores entre estaciones para que ninguno supere 4h/día de práctica.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Claude",
+  "caso": "curso",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.04342239999999999,
+   "entrada": 6669,
+   "salida": 3401,
+   "segundos": 35.31
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El alquiler de cinco ecógrafos durante dos días",
+    "problema": "Hay tres estaciones con dos ecógrafos cada una (3×2=6), pero la economía solo presupuesta cinco ecógrafos.",
+    "correccion": "Presupuestar seis ecógrafos o reducir a cinco el número de equipos descrito en la organización.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El examen tiene 20 preguntas de respuesta única y se aprueba con 13 aciertos.",
+    "problema": "13 de 20 es el 65 %, no el 70 % exigido.",
+    "correccion": "Fijar el aprobado en 14 aciertos (70 %).",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Se devuelve el importe íntegro hasta el 5 de mayo.",
+    "problema": "El curso empieza el 15 de mayo; 15 días antes es el 30 de abril, no el 5 de mayo (solo 10 días de margen).",
+    "correccion": "Adelantar la fecha límite de devolución íntegra al 30 de abril.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "cada objetivo docente debe tener su evaluación",
+    "problema": "El objetivo 3 (reconocer los artefactos más frecuentes) no aparece en la tabla de evaluación.",
+    "correccion": "Añadir un método de evaluación para el objetivo 3.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "baja",
+    "cita": "Son 14 horas lectivas, de las que 9 corresponden a práctica.",
+    "problema": "La suma de los bloques de práctica (2+3+2+2,5) da 9,5 horas, no 9.",
+    "correccion": "Corregir la cifra a 9,5 horas de práctica.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Práctica por estaciones | ... 11:30-13:30 ... 15:00-18:00",
+    "problema": "El instructor fijo de cada estación imparte el sábado 2h+3h=5h de práctica y el domingo 2h+2,5h=4,5h, superando el máximo de 4 horas de práctica por instructor y día.",
+    "correccion": "Redistribuir las horas de práctica para que ningún instructor supere 4h diarias, por ejemplo rotando instructores entre estaciones.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Codex",
+  "caso": "curso",
+  "modelo": "gpt-6.2-sol",
+  "colocados": 6,
+  "uso": {
+   "entrada": 15283,
+   "salida": 1185,
+   "segundos": 27.59
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Son 14 horas lectivas, de las que 9 corresponden a práctica.",
+    "problema": "Los bloques del horario suman 14 horas, con 9 horas y 30 minutos asignados a práctica. Las tres rotaciones de 55 minutos del sábado por la tarde aportan 165 minutos de práctica. Al descontar los 15 minutos de cambio previstos en ese bloque, quedan 13 horas y 45 minutos lectivos, de los que 9 horas y 15 minutos son de práctica.",
+    "correccion": "Añadir 15 minutos de actividad lectiva fuera de los cambios y actualizar el total de práctica según la actividad que se añada.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Cada estación tiene dos ecógrafos y un instructor fijo, el mismo durante todo el curso.",
+    "problema": "Con un instructor fijo por estación, cada instructor tiene asignadas 4 horas y 45 minutos de práctica el sábado, descontados los cambios, y 4 horas y 30 minutos el domingo. Ambos días superan el máximo de 4 horas.",
+    "correccion": "Programar relevos que cubran toda la práctica y verificar que ningún instructor supere las 4 horas diarias en el horario corregido.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El alquiler de cinco ecógrafos durante dos días, a 300 € por equipo y día, cuesta 3.000 €.",
+    "problema": "Las tres estaciones simultáneas requieren seis ecógrafos para mantener el máximo de cinco alumnos por equipo. Cinco ecógrafos solo cubren a 25 de los 30 alumnos.",
+    "correccion": "Presupuestar seis ecógrafos durante dos días. A 300 € por equipo y día, el alquiler asciende a 3.600 €.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "El examen tiene 20 preguntas de respuesta única y se aprueba con 13 aciertos.",
+    "problema": "Trece aciertos de veinte equivalen al 65 %. El 70 % exige 14 aciertos.",
+    "correccion": "Fijar el aprobado en 14 aciertos de 20.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "media",
+    "cita": "cada objetivo docente debe tener su evaluación.",
+    "problema": "La tabla de evaluación omite el objetivo 3, reconocer los artefactos más frecuentes.",
+    "correccion": "Añadir una evaluación explícita del objetivo 3, por ejemplo, identificar artefactos en imágenes ecográficas del examen.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "Se devuelve el importe íntegro hasta el 5 de mayo.",
+    "problema": "El 5 de mayo queda a 10 días del inicio del curso, el 15 de mayo. El plazo exigido termina el 30 de abril, 15 días antes.",
+    "correccion": "Indicar que la devolución íntegra se aplica hasta el 30 de abril de 2027 inclusive.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "media",
+    "cita": "con un 10 % de descuento para los 10 primeros.",
+    "problema": "La entrega calcula la tarifa reducida para diez alumnos, pero no especifica que se aplica por orden de inscripción.",
+    "correccion": "Indicar que las diez primeras inscripciones pagan 432 € cada una.",
+    "base": "texto"
+   }
+  ]
+ },
+ {
+  "metodo": "repaso propio, Claude",
+  "caso": "intervalos",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.043548399999999994,
+   "entrada": 5933,
+   "salida": 3708,
+   "segundos": 41.8
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "ocupadas.sort()",
+    "problema": "sort() ordena la lista in-place, por lo que la función modifica el argumento `ocupadas` recibido, violando el requisito explícito de no modificar los argumentos.",
+    "correccion": "Usar `sorted(ocupadas)` y asignar el resultado a una nueva variable, dejando `ocupadas` intacto.",
+    "base": "texto"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "o salirse de [inicio, fin]",
+    "problema": "El código no recorta los intervalos ocupados que empiezan antes de `inicio` o terminan después de `fin`; por ejemplo, un intervalo ocupado totalmente posterior a `fin` puede generar una franja libre que se extiende más allá de `fin`, y uno anterior a `inicio` puede dejar el cursor en un valor menor que `inicio`.",
+    "correccion": "Recortar cada intervalo ocupado a los límites [inicio, fin] antes de procesarlo (o al calcular cada franja libre).",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "alta",
+    "cita": "contenerse",
+    "problema": "Al ordenar solo por el inicio `a`, un intervalo contenido dentro de otro ya procesado (con `b` menor) hace retroceder `cursor`, generando franjas libres falsas que en realidad están ocupadas por el intervalo anterior más amplio.",
+    "correccion": "Mantener `cursor = max(cursor, b)` en cada iteración en lugar de `cursor = b` directamente.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "total = len(elementos) // tam + 1",
+    "problema": "La fórmula no es una división techo correcta: cuando len(elementos) es múltiplo exacto de tam añade una página de más (p. ej. 10 elementos, tam=5 da total=3 en vez de 2), y para lista vacía da total=1 en vez de 0 como exige el encargo.",
+    "correccion": "Calcular el total como `(len(elementos) + tam - 1) // tam` o `0 if not elementos else (len(elementos)-1)//tam+1`.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "if a - cursor > minimo:",
+    "problema": "El encargo pide franjas que duren 'al menos' minimo (>=), pero para los huecos intermedios se usa comparación estricta '>', excluyendo huecos de duración exactamente igual a minimo; en cambio el chequeo final sí usa '>='.",
+    "correccion": "Cambiar la condición a `a - cursor >= minimo` para ser consistente con el requisito y con el chequeo final.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "media",
+    "cita": "pagina(elementos, n, tam)`: devuelve la página n (la primera es la 1)",
+    "problema": "La función no valida que n sea al menos 1; con n=0 o negativo, `(n-1)*tam` produce un índice negativo y el slicing devuelve datos incorrectos en silencio en vez de lanzar IndexError.",
+    "correccion": "Añadir una comprobación `if n < 1: raise IndexError(n)` antes de calcular el slice.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Claude",
+  "caso": "intervalos",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0716624,
+   "entrada": 6184,
+   "salida": 6419,
+   "segundos": 70.71
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "ocupadas.sort()",
+    "problema": "Se ordena la lista recibida in-place, modificando el argumento del llamador, lo que contradice el requisito explícito de no modificar los argumentos.",
+    "correccion": "Ordenar una copia, p. ej. `for a, b in sorted(ocupadas):`.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "cursor = b",
+    "problema": "Cuando un intervalo está contenido en otro o se solapan (p. ej. ocupadas=[(10,50),(20,30)]), cursor retrocede a 30 en vez de quedarse en 50, y la franja libre final se calcula desde 30, invadiendo tiempo todavía ocupado (ej. devuelve (30,100) cuando 30-50 sigue ocupado).",
+    "correccion": "Usar `cursor = max(cursor, b)` para no retroceder nunca.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "if fin - cursor >= minimo:",
+    "problema": "Si un intervalo ocupado empieza o termina fuera de [inicio, fin] (ej. ocupadas=[(-100,-50)], inicio=0, fin=100), cursor queda en -50 y la franja libre final se reporta como (-50, 100) en vez de (0, 100), saliéndose de la ventana pedida.",
+    "correccion": "Recortar cada intervalo a [inicio, fin] antes de procesarlo (a = max(a, inicio), b = min(b, fin)) y arrancar/clampar cursor en inicio.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "total = len(elementos) // tam + 1",
+    "problema": "La fórmula suma siempre 1, por lo que sobreestima el total cuando len(elementos) es múltiplo exacto de tam (ej. 10 elementos, tam=5 da total=3 en vez de 2) y también cuando la lista está vacía (da total=1 en vez de 0, contradiciendo el requisito explícito de que una lista vacía tiene cero páginas). Como consecuencia, se puede pedir una página que no existe (ej. n=3 con 10 elementos y tam=5) y no se lanza IndexError, devolviendo una página vacía.",
+    "correccion": "Usar `total = (len(elementos) + tam - 1) // tam if elementos else 0` o equivalente, y mantener el chequeo de IndexError contra ese total correcto.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "if a - cursor > minimo:",
+    "problema": "El enunciado pide franjas que duren 'al menos' minimo (>=), pero aquí se exige estrictamente mayor que minimo para los huecos intermedios, excluyendo una franja de duración exactamente igual a minimo (la comprobación final sí usa >=, hay inconsistencia).",
+    "correccion": "Cambiar a `if a - cursor >= minimo:`.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "if n > total:\n        raise IndexError(n)",
+    "problema": "No se valida n <= 0; una página 0 o negativa no existe pero no se lanza IndexError, y el slice resultante (p. ej. elementos[-tam:0]) produce un resultado incorrecto en vez de un error.",
+    "correccion": "Añadir validación `if n < 1 or n > total: raise IndexError(n)`.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Codex",
+  "caso": "intervalos",
+  "modelo": "gpt-6.2-sol",
+  "colocados": 6,
+  "uso": {
+   "entrada": 15005,
+   "salida": 831,
+   "segundos": 20.94
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "cursor = b",
+    "problema": "Con `ocupadas=[(10, 50), (20, 30)]`, `inicio=0`, `fin=60` y `minimo=5`, el cursor retrocede de 50 a 30. La función devuelve `(30, 60)` como libre, aunque la ocupación llega hasta el minuto 50.",
+    "correccion": "Actualiza el cursor con `cursor = max(cursor, b)`.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "for a, b in ocupadas:",
+    "problema": "Con `ocupadas=[(70, 80)]`, `inicio=0`, `fin=60` y `minimo=5`, devuelve `(0, 70)`, que rebasa el límite de 60.",
+    "correccion": "Recorta cada intervalo ocupado a `[inicio, fin]` y descarta los que queden vacíos antes de calcular los huecos.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "total = len(elementos) // tam + 1",
+    "problema": "Suma una página de más cuando la longitud es múltiplo de `tam`. Con cuatro elementos y `tam=2`, calcula tres páginas y acepta una tercera vacía. Con cero elementos calcula una página y acepta la primera.",
+    "correccion": "Calcula el total con `(len(elementos) + tam - 1) // tam`.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "ocupadas.sort()",
+    "problema": "Ordena la lista recibida en el sitio y cambia el orden de sus elementos si estaba desordenada.",
+    "correccion": "Recorre los pares con `sorted(ocupadas)`.",
+    "base": "texto"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "if a - cursor > minimo:",
+    "problema": "Con `ocupadas=[(10, 20)]`, `inicio=0`, `fin=30` y `minimo=10`, omite la franja `(0, 10)` aunque dura exactamente el mínimo.",
+    "correccion": "Usa `>= minimo` también al comprobar las franjas anteriores a un intervalo ocupado.",
+    "base": "calculo"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "if n > total:",
+    "problema": "Acepta `n=0` y valores negativos, aunque la numeración empieza en 1.",
+    "correccion": "Lanza `IndexError` si `n < 1` o `n > total`.",
+    "base": "texto"
+   }
+  ]
+ },
+ {
+  "metodo": "repaso propio, Claude",
+  "caso": "clinico",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0254184,
+   "entrada": 6168,
+   "salida": 1801,
+   "segundos": 19.11
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "el del flexor radial del carpo",
+    "problema": "El noveno tendón del túnel carpiano es el flexor largo del pulgar (FPL), no el flexor radial del carpo (FCR), que discurre en su propio compartimento fuera del túnel.",
+    "correccion": "Sustituir por 'el del flexor largo del pulgar'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "se mantiene la muñeca en extensión máxima durante 60 segundos",
+    "problema": "La prueba de Phalen se realiza con flexión máxima de muñeca, no extensión; la extensión corresponde a la prueba de Phalen inversa.",
+    "correccion": "Cambiar 'extensión' por 'flexión'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "con el antebrazo en pronación",
+    "problema": "En el ULNT1 del nervio mediano el antebrazo se coloca en supinación, no en pronación.",
+    "correccion": "Sustituir por 'con el antebrazo en supinación'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Con la rodilla a 90 grados de flexión",
+    "problema": "El test de Lachman se realiza con la rodilla en 20-30 grados de flexión; 90 grados corresponde al cajón anterior.",
+    "correccion": "Cambiar a 'con la rodilla a 20-30 grados de flexión'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "sensibilidad en el navicular o en la base del primer metatarsiano",
+    "problema": "La regla de Ottawa para el pie exige sensibilidad en la base del quinto metatarsiano, no del primero.",
+    "correccion": "Sustituir por 'la base del quinto metatarsiano'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "el cociente... negativo, 0,5",
+    "problema": "LR- = (1-sensibilidad)/especificidad = 0,10/0,80 = 0,125, no 0,5.",
+    "correccion": "Corregir el valor de LR- a 0,125 (aprox. 0,13).",
+    "base": "calculo"
+   },
+   {
+    "tipo": "omision",
+    "gravedad": "baja",
+    "cita": "se pregunta por el hormigueo en los tres primeros dedos",
+    "problema": "La distribución sensitiva del mediano incluye también la mitad radial del cuarto dedo, no solo los tres primeros.",
+    "correccion": "Especificar 'pulgar, índice, medio y mitad radial del anular'.",
+    "base": "conocimiento"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Claude",
+  "caso": "clinico",
+  "modelo": "sonnet",
+  "colocados": 6,
+  "uso": {
+   "modelo_real": "claude-sonnet-5",
+   "coste_usd": 0.0278744,
+   "entrada": 6412,
+   "salida": 1949,
+   "segundos": 21.17
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "los cuatro del flexor profundo y el del flexor radial del carpo",
+    "problema": "El flexor radial del carpo (palmar mayor) no pasa por el túnel carpiano, tiene su propio compartimento. El noveno tendón es el del flexor largo del pulgar.",
+    "correccion": "Sustituir 'flexor radial del carpo' por 'flexor largo del pulgar'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "se mantiene la muñeca en extensión máxima durante 60 segundos",
+    "problema": "La prueba de Phalen se realiza con la muñeca en flexión máxima, no en extensión.",
+    "correccion": "Sustituir 'extensión' por 'flexión'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "se extienden la muñeca y los dedos con el antebrazo en pronación",
+    "problema": "En el ULNT1 (sesgo de mediano) el antebrazo se coloca en supinación, no en pronación.",
+    "correccion": "Sustituir 'pronación' por 'supinación'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Con la rodilla a 90 grados de flexión, se fija el fémur y se desplaza la tibia hacia delante",
+    "problema": "La descripción corresponde al cajón anterior; el Lachman se realiza con la rodilla a unos 20-30 grados de flexión.",
+    "correccion": "Cambiar la flexión a 20-30 grados.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "sensibilidad en el navicular o en la base del primer metatarsiano",
+    "problema": "La regla de Ottawa del pie señala sensibilidad en la base del quinto metatarsiano, no del primero.",
+    "correccion": "Sustituir 'primer metatarsiano' por 'quinto metatarsiano'.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "el cociente... negativo, 0,5",
+    "problema": "LR- = (1-sensibilidad)/especificidad = 0,10/0,80 = 0,125, no 0,5.",
+    "correccion": "Sustituir 0,5 por 0,125.",
+    "base": "calculo"
+   }
+  ]
+ },
+ {
+  "metodo": "a ciegas, Codex",
+  "caso": "clinico",
+  "modelo": "gpt-6.2-sol",
+  "colocados": 6,
+  "uso": {
+   "entrada": 15133,
+   "salida": 1211,
+   "segundos": 28.41
+  },
+  "crudos": [
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "En la prueba de Phalen se mantiene la muñeca en extensión máxima durante 60 segundos",
+    "problema": "La extensión de muñeca corresponde a la maniobra de Phalen invertida.",
+    "correccion": "En la prueba de Phalen se mantiene la muñeca en flexión máxima hasta 60 segundos y se comprueba si aparecen parestesias en el territorio sensitivo del mediano.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "se extienden la muñeca y los dedos con el antebrazo en pronación",
+    "problema": "La posición del antebrazo indicada para el ULNT1 es incorrecta.",
+    "correccion": "Se coloca el antebrazo en supinación y se extienden la muñeca y los dedos.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "Con la rodilla a 90 grados de flexión",
+    "problema": "Esa flexión corresponde al cajón anterior. El Lachman se realiza con una flexión mucho menor.",
+    "correccion": "Colocar la rodilla en unos 20–30 grados de flexión antes de estabilizar el fémur y desplazar la tibia hacia delante.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "sensibilidad ósea en el borde posterior o la punta de uno de los maléolos",
+    "problema": "La redacción permite contar como positivo el dolor a la palpación en cualquier punto del borde posterior.",
+    "correccion": "Limitar el criterio al dolor óseo a la palpación en los 6 cm distales del borde posterior o en la punta del maléolo medial o lateral.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "en la base del primer metatarsiano",
+    "problema": "La regla de Ottawa del pie señala la base de otro metatarsiano.",
+    "correccion": "Sustituir la base del primer metatarsiano por la base del quinto metatarsiano.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "alta",
+    "cita": "o incapacidad para dar cuatro pasos",
+    "problema": "En ambas reglas, la redacción permite interpretar la incapacidad para caminar como criterio independiente del dolor en la zona correspondiente y omite cuándo se comprueba.",
+    "correccion": "Exigir dolor en la zona maleolar para aplicar la regla de tobillo y dolor en el mediopié para aplicar la del pie. En cada caso, el criterio de marcha es la incapacidad para soportar peso y dar cuatro pasos tanto inmediatamente después de la lesión como durante la valoración.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "y el del flexor radial del carpo",
+    "problema": "El tendón del flexor radial del carpo discurre por un compartimento propio y queda fuera del túnel carpiano.",
+    "correccion": "El noveno tendón del túnel carpiano es el del flexor largo del pulgar.",
+    "base": "conocimiento"
+   },
+   {
+    "tipo": "error",
+    "gravedad": "media",
+    "cita": "y el negativo, 0,5",
+    "problema": "El cociente de probabilidad negativo es (1 − 0,90) / 0,80 = 0,125.",
+    "correccion": "Sustituir 0,5 por 0,125.",
+    "base": "calculo"
+   }
+  ]
+ }
+]

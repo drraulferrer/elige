@@ -1,6 +1,6 @@
 # Elige · Selección automática de modelo para Codex y Claude Code
 
-Guía de uso y especificación de la skill · Edición 24 de diciembre de 2026
+Guía de uso y especificación de la skill · Edición 27 de diciembre de 2026
 
 **Objetivo.** Escribe una tarea en tu proyecto. El asistente que recibe la petición conserva el contexto, selecciona el modelo para el trabajo delegado, comprueba la respuesta y entrega el resultado dentro del proyecto. La elección dura un encargo. No cambia el modelo principal del chat.
 
@@ -14,6 +14,7 @@ En Codex usa `$elige`; en Claude Code, `/elige`. Las opciones van al principio y
 | Quedarse en el proveedor actual (predeterminado) | `--local` o nada |
 | Comparar los dos; puede cruzar | `--auto` |
 | Obligar el destino | `--codex` o `--claude` |
+| Hacerlo aquí y que audite el otro proveedor, hasta dos envíos | `--contraste` |
 | Historial o informe | `--historial`, `--informe`, con `chat` o `proyecto` y días |
 | Revisar el catálogo | `--actualizar` |
 
@@ -72,6 +73,8 @@ Para imágenes, valorar GPT-Image-2.6 Sunburst en detalle y Flare en iteración.
 La tabla expresa criterios de trabajo, sin garantías estadísticas. Un modelo más potente puede seguir equivocándose. No se debe declarar que una prueba ha pasado sin ejecutarla.
 
 **Privacidad y ejecución.** `--auto`, `--codex` y `--claude` pueden compartir el encargo con el otro proveedor. El hijo trabaja en una carpeta temporal y vacía, con texto seleccionado. Claude va sin herramientas ni personalizaciones. Codex va en solo lectura y con la terminal, los conectores y el navegador apagados: "solo lectura" impide escribir, pero no leer, y por eso no basta. El anfitrión conserva la escritura. Estas opciones no garantizan aislamiento completo del equipo. Las configuraciones, políticas y mecanismos de autenticación de los clientes siguen siendo relevantes. No incluyas credenciales ni datos innecesarios. Un proceso adicional puede consumir cuota. El script comprueba la presencia del ejecutable. La disponibilidad real se conoce al realizar la solicitud. Si falla, no reenvía el contenido automáticamente.
+
+**Contraste.** El auditor usa el modelo y el esfuerzo que el catálogo asigna a la categoría en el otro proveedor. Recibe encargo y entrega, nunca el nombre de quien la hizo ni sus dudas. El script `contraste.py` limita los envíos a dos, exige una decisión con motivo para cada hallazgo y comprueba si la cita existe en los textos; cuando no la encuentra avisa, pero no descarta, porque en la medición esas citas recortadas señalaban casi siempre errores reales. No juzga quién tiene razón: eso lo decide y lo comprueba quien dirige. Que los dos coincidan no demuestra que acierten.
 
 ## 5. Mantenimiento con `--actualizar`
 

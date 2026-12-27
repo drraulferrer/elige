@@ -50,11 +50,18 @@ Empieza por `--plan`: enseña la elección sin enviar nada. En Codex cambia `/el
 | Delegar sin salir de tu proveedor | `/elige crea pruebas para esta función` |
 | Comparar los dos proveedores; puede cruzar | `/elige --auto crea pruebas para esta función` |
 | Pedirlo al otro proveedor | `/elige --codex revisa este algoritmo` o `$elige --claude revisa este algoritmo` |
+| Hacerlo aquí y que el otro lo audite a ciegas | `/elige --contraste prepara el presupuesto del curso` |
 | Ver lo delegado en el proyecto o en este chat | `/elige --historial` o `/elige --historial chat 7` |
 | Guardar ese historial en Markdown | `/elige --informe proyecto 30` |
 | Revisar qué modelo toca a cada tarea | `/elige --actualizar` |
 
 Las opciones llevan dos guiones para no confundirse con el encargo: "informe de la práctica" o "plan de emergencias" son tareas normales.
+
+## Contraste
+
+Con `--contraste`, el asistente del chat hace el trabajo y el otro proveedor lo audita sin saber quién lo hizo ni qué dudas tuvo. Cada hallazgo se acepta, se rechaza o se discute, siempre con un motivo, y lo discutido vuelve al auditor una sola vez. Tu orden autoriza esos dos envíos como máximo. Un script lleva la cuenta: no deja cerrar con hallazgos pendientes ni repetir rondas, y escribe el informe con lo que aportó cada uno, las discrepancias, las decisiones y el consumo.
+
+El auditor solo lee texto, de modo que encuentra cuentas mal hechas, requisitos olvidados y contradicciones, pero no comprueba fuentes ni ejecuta código. En nuestra medición no detectó claramente más errores que un segundo repaso con el mismo modelo ([MEDICION.md](MEDICION.md)); lo que añade con seguridad es un registro de qué se discutió y por qué.
 
 ## Privacidad
 
@@ -62,6 +69,7 @@ Las opciones llevan dos guiones para no confundirse con el encargo: "informe de 
 - El modelo delegado recibe solo texto y trabaja sin terminal ni conectores. En Codex se consigue apagando sus herramientas una a una; si aun así usa alguna, la respuesta se descarta, aunque lo leído ya habría llegado a su proveedor. No envíes secretos ni datos personales.
 - Codex carga tus instrucciones globales (`~/.codex/AGENTS.md`). Las del proyecto no las ve ninguno de los dos: el asistente debe copiar las que hagan falta.
 - El historial se guarda en `~/.local/state/elige/`, sin encargos ni respuestas: fecha, categoría, modelo pedido, estado, duración, tokens y, en Claude, modelo real y coste de referencia. "Respuesta" significa recibida, no correcta.
+- El contraste sí guarda contenido: encargo, entrega, respuestas e informe quedan en una carpeta del proyecto que solo puede abrir tu usuario y que Git ignora. Bórrala cuando no la necesites.
 - Si se corta la delegación, se cierran el cliente y sus procesos. Un cierre forzado del propio script (`kill -9`) no le da ocasión de hacerlo.
 
 ## Comprobaciones
@@ -69,6 +77,7 @@ Las opciones llevan dos guiones para no confundirse con el encargo: "informe de 
 ```sh
 python3 pruebas.py
 python3 pruebas_semanales.py
+python3 pruebas_contraste.py
 ```
 
 Usan programas simulados, sin red y en una carpeta temporal. Cubren las 112 combinaciones de origen, modo y categoría, los errores, los cortes, el instalador y sus fallos a medias, el programador y la lectura de precios con páginas de muestra. No miden calidad ni ahorro, ni detectan si las webs reales cambian.
